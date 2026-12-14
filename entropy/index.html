@@ -1,0 +1,142 @@
+<!doctype html><html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>ENTROPY — Somnishade</title>
+<link rel="preload" href="entropy.js" as="script">
+<link rel="preload" href="assets/sky.jpg" as="image" crossorigin="anonymous">
+<link rel="preload" href="assets/stone.png" as="image" crossorigin="anonymous">
+<link rel="preload" href="assets/gas.jpg" as="image" crossorigin="anonymous">
+<link rel="preload" href="assets/ocean.jpg" as="image" crossorigin="anonymous">
+<link rel="preload" href="assets/sound-00.bin" as="fetch" crossorigin="anonymous"><style>
+*{box-sizing:border-box}html,body{background:#030409;color:#fff;overflow:hidden;margin:0;width:100%;height:100%;font:14px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;user-select:none;overscroll-behavior:none;--edge:clamp(20px,3vw,56px);--red:#ff593f;color-scheme:dark}button,input{font:inherit;color:inherit;touch-action:manipulation;cursor:pointer;outline-offset:3px;-webkit-tap-highlight-color:transparent}button{background:none;border:none;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}button:hover{color:white;filter:brightness(1.13)}button:active{transform:scale(.97)}svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}#space{width:100%;height:100%;display:block;touch-action:none;cursor:grab}#space:active{cursor:grabbing}
+#boot{position:fixed;inset:0;background:#040609;display:grid;place-content:center;gap:24px;text-align:center;z-index:50;letter-spacing:.42em;font-size:12px;color:#c6c7cb}#boot:after{content:'';margin:auto;width:24px;height:24px;border:1px solid #fff3;border-top-color:white;border-radius:100%;animation:rot 1s linear infinite}@keyframes rot{to{transform:rotate(360deg)}}
+#interface{position:fixed;inset:0;pointer-events:none;transition:opacity .55s;text-shadow:0 1px 5px #0007}#interface:before{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,3,7,.62),transparent 16%,transparent 73%,rgba(0,3,7,.24) 82%,rgba(0,3,7,.9))}#interface.off{opacity:0}#interface.off *{pointer-events:none!important}
+#interface button,#interface input,#interface .pop,#interface #timebar{pointer-events:auto}
+header,footer{position:absolute;left:var(--edge);right:var(--edge);display:flex;align-items:center;gap:clamp(10px,1.3vw,26px)}
+header{top:max(22px,env(safe-area-inset-top));gap:10px}#brand{display:flex;gap:13px;font-size:13px;letter-spacing:.29em;font-weight:600;align-items:center;margin-right:auto}#brand svg{width:39px;height:39px;stroke-width:1.45}
+.icon{width:38px;height:38px;border-radius:100%;color:#e9ebee;flex:none}.icon:hover,.icon.active,.pill:hover,.pill.active{background:#ffffff1a}.pill{font-size:13px;font-weight:500;letter-spacing:.01em;height:38px;border-radius:30px;padding:0 15px;gap:9px;color:#f6f7fa;border:1px solid #ffffff36;background:#080b102e;backdrop-filter:blur(14px)}.pill svg{width:18px;height:18px}.pill.on{background:#fff;color:#16181b}.pill svg:last-child:not(:only-child){width:14px;height:14px}
+#pilot{border-color:transparent;background:none;backdrop-filter:none}#pilot.on{background:#ffffff24;color:#fff;border-color:#fff6}#pilot.on svg{color:var(--red)}
+footer{bottom:max(28px,env(safe-area-inset-bottom));height:58px}.play{width:54px;height:54px;flex:none;border-radius:100%;color:#06080b;background:#f7f8fa;transition:box-shadow .3s}.play:hover{box-shadow:0 0 28px #dce8f454;color:#08090b}.play svg{width:23px;height:23px;fill:currentColor;stroke:none}#play.wait svg{fill:none;stroke:#0c111b;animation:rot 1s linear infinite}#title{min-width:118px}#title strong{display:block;font-size:19px;letter-spacing:.01em;font-weight:500}#title small{display:block;color:#bbc1cd;font-size:10px;letter-spacing:.21em;margin-top:3px;font-weight:500}
+#timebar{height:48px;position:relative;flex:1;cursor:pointer;touch-action:none;min-width:50px;margin:0 5px}#waves{height:100%;width:100%;display:block}#times{font-size:12px;white-space:nowrap;letter-spacing:.06em;font-variant-numeric:tabular-nums;color:#a6acb4}#times b{font-weight:500;color:white}#peek{position:absolute;top:-20px;transform:translateX(-50%);font-size:11px;color:white;background:#06080dc9;padding:2px 6px;border-radius:5px;pointer-events:none}
+#footicons{display:flex;align-items:center;gap:5px}.separator{height:21px;width:1px;background:#ffffff40;margin:0 9px}
+#tip,#toast{position:absolute;left:50%;transform:translateX(-50%);text-align:center;transition:opacity .6s;pointer-events:none}#tip{bottom:111px;font-size:12px;letter-spacing:.03em;display:flex;align-items:center;gap:9px;color:#eeeef1;text-shadow:0 1px 4px #000,0 1px 9px #000}#tip svg{width:17px;height:17px}#tip span{opacity:.52}#toast{bottom:134px;opacity:0;font-size:13px;background:#090c12c9;padding:8px 16px;border:1px solid #ffffff1a;border-radius:20px;backdrop-filter:blur(12px)}#hover{position:fixed;display:none;font-size:12px;letter-spacing:.02em;background:#070a10aa;padding:7px 12px;border:1px solid #ffffff26;border-radius:30px;backdrop-filter:blur(10px)}
+.pop{position:absolute;width:318px;max-width:calc(100% - var(--edge)*2);right:var(--edge);border-radius:19px;background:rgba(6,10,16,.91);box-shadow:0 12px 66px #0205086e;border:1px solid #ffffff24;backdrop-filter:blur(26px);padding:19px 21px;text-shadow:none;max-height:calc(100% - 126px);overflow:auto;scrollbar-width:thin}h2{font-size:16px;letter-spacing:.005em;font-weight:550;margin:0 0 14px;display:flex;align-items:center;justify-content:space-between}h2 .icon{height:24px;width:24px}h2 svg{width:17px;height:17px}
+[hidden]{display:none!important}.above{top:max(73px,calc(env(safe-area-inset-top) + 52px))}.below{bottom:max(103px,calc(env(safe-area-inset-bottom) + 68px))}#views{width:233px;padding:9px;right:calc(var(--edge) + 83px)}#views button{width:100%;height:39px;border-radius:10px;font-size:13px;justify-content:flex-start;padding:0 10px;gap:12px;color:#e3e7ed}#views button:hover,#views .chosen{background:#ffffff17;color:#fff}#views svg{width:19px;height:19px}#views small{margin-left:auto;color:#9196a0}#views .chosen small{color:var(--red)}#help{width:365px;font-size:12.5px;line-height:1.52;color:#c5cbd4}#help h2,#help strong{color:white}#help dl{display:grid;grid-template-columns:104px auto;gap:9px;margin:0 0 15px}#help dd{margin:0}#help dt{color:#fff;font-weight:500}p{margin:11px 0 0}#help a{color:inherit;text-underline-offset:2px}summary{cursor:pointer;color:#a4a9b5;font-size:11px;margin-top:13px}details{font-size:11px}
+.row{display:flex;gap:11px;align-items:center;min-height:33px;font-size:13px}.row>label{min-width:67px}output{color:#b4bdc8;font-size:11px;min-width:29px;font-variant-numeric:tabular-nums;text-align:right}input[type=range]{appearance:none;flex:1;width:90px;min-width:0;height:22px;background:transparent;margin:0}input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:linear-gradient(to right,#f1f3f6 var(--val),#ffffff36 var(--val))}input[type=range]::-webkit-slider-thumb{appearance:none;width:11px;height:11px;border-radius:50%;margin-top:-4px;background:white}input[type=range]::-moz-range-thumb{width:11px;height:11px;border:none;border-radius:50%;background:white}input[type=range]::-moz-range-track{height:3px;background:#ddd5}input[type=range]::-moz-range-progress{height:3px;background:white}
+hr{margin:13px 0;border:none;border-top:1px solid #ffffff20}.switch{justify-content:space-between;width:100%;height:31px;font-size:13px}.switch:after{content:'';border-radius:13px;width:31px;height:17px;background:radial-gradient(circle at 8.5px 50%,white 5px,transparent 6px),#ffffff35}.switch[aria-checked=true]:after{background:radial-gradient(circle at 22px 50%,white 5px,transparent 6px),#e74934}.meter{height:2px;transition:width .12s;background:var(--red);max-width:100%}.meterbox{height:2px;background:#ffffff0b;margin:-4px 39px 4px 78px}.sub{color:#9ea7b2;font-size:11px;margin:8px 0 0}.reset{font-size:12px;letter-spacing:.03em;display:block;margin:14px auto 0;color:#e1e4eb}#sound{width:222px;padding:11px 16px}#sound label{min-width:0}#showUi{opacity:0;position:fixed;right:var(--edge);top:22px;z-index:10;pointer-events:none}#showUi.enabled{pointer-events:auto}#showUi.enabled:hover{opacity:1}.qset{display:flex;gap:4px;padding-top:8px}.qset button{flex:1;border:1px solid #fff2;padding:6px;border-radius:8px;font-size:12px}.qset button.sel{background:#ffffff26}
+@media(max-width:850px){#pilot span,#mix span,.separator{display:none}#pilot,.pill#mix{width:38px;padding:0;border:none;background:none;backdrop-filter:none}header{gap:4px}#title{min-width:96px}#footicons{gap:0}#views{right:var(--edge)}#brand{font-size:11px;gap:9px}#brand svg{width:31px}footer{gap:9px}}
+@media(max-width:640px){:root,body{--edge:16px}header{top:max(12px,env(safe-area-inset-top));gap:1px}.pill{padding:0 10px;font-size:12px;gap:6px}.icon,#pilot,.pill#mix{width:35px}#brand{font-size:9px;letter-spacing:.19em;gap:6px}#brand svg{width:25px}#cam svg:first-child{display:none}#cam{max-width:123px}#camtxt{overflow:hidden;text-overflow:ellipsis}footer{height:46px;bottom:max(17px,env(safe-area-inset-bottom));gap:10px}.play{width:43px;height:43px}#title strong{font-size:16px}#title small{font-size:8px}#title{min-width:0;margin-right:auto}#timebar{position:absolute;bottom:51px;height:38px;left:0;right:0;margin:0}#times{font-size:10px}#times .end{display:none}#tip{bottom:132px;width:100%;justify-content:center;font-size:11px}#tip svg{display:none}#toast{width:max-content;max-width:90%}.below{bottom:121px}#help dl{grid-template-columns:88px auto}#help{font-size:12px}.above{top:64px}#interface:before{background:linear-gradient(#0008,transparent 16%,transparent 69%,#02040acc)}}
+@media(max-width:400px){#brand span{display:none}#times .end{display:inline}}@media(max-height:520px){header{top:6px}footer{bottom:6px;height:38px}.play{width:38px;height:38px}#tip{display:none}.above{top:53px}.below{bottom:55px}.pop{max-height:calc(100% - 110px)}#title strong{font-size:15px}#title small{font-size:9px}}
+#interface.idle{opacity:0}#interface.idle *{pointer-events:none!important}body.cinema #space{cursor:none!important}
+#tip{white-space:nowrap;bottom:94px;font-size:11px;color:#ccd1d9;letter-spacing:.04em}
+@media(min-width:851px){#tip{bottom:96px}}
+@media(max-height:560px){#tip{display:none}}
+#dropCue{position:absolute;top:3%;left:60.800771%;width:1px;height:94%;background:linear-gradient(transparent,#f8b56b 12%,#f8b56b 88%,transparent);pointer-events:none;opacity:.8}.jumpList{margin-top:12px;display:grid;gap:4px}.jumpList button{padding:9px 10px;border-radius:8px;justify-content:space-between;font-size:13px;background:#ffffff0b}
+.jumpList button:hover{background:#ffffff1a}.jumpList kbd{font:12px ui-monospace,monospace;color:#ff917a}
+#views{width:254px}#views button{white-space:nowrap}
+@media (max-width:640px){#tip{bottom:119px;font-size:11px}}
+.timecue{position:absolute;width:1px;top:3%;height:94%;background:linear-gradient(transparent,#f8b56b 12%,#f8b56b 88%,transparent);pointer-events:none;opacity:.8}
+#tip svg{fill:currentColor;stroke:none;width:14px;height:14px}
+#prelude,#endType{position:fixed;inset:0;pointer-events:none;z-index:4}
+#prelude{isolation:isolate;opacity:0;visibility:hidden;transition:opacity .43s ease,visibility 0s .44s}
+.intro #prelude{visibility:visible;opacity:1;pointer-events:auto;transition:none}
+.intro #interface,.intro #showUi{opacity:0;visibility:hidden;transition:none}
+#tip{display:none}
+#prelude:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#01020826 0%,transparent 34%,#01030a00 62%,#02040a54),radial-gradient(ellipse 32% 43% at 75% 62%,#01040aec 3%,#01040ac2 40%,transparent 100%),linear-gradient(90deg,transparent 46%,#00020b0d 62%,#01040a59)}
+#coverArt{position:absolute;top:61%;left:74.5%;width:clamp(265px,33vw,672px);max-width:42vw;transform:translate(-50%,-50%);text-align:center;color:#fff}
+.credits{letter-spacing:.55em;padding-left:.55em;font-size:clamp(8px,.78vw,14px);color:#e5e9f1;font-weight:500;line-height:1;margin-bottom:clamp(14px,1.4vw,27px);text-shadow:0 2px 6px #000b}
+.entropyType{display:block;color:#f8f6f2;filter:drop-shadow(0 1px 5px #0008);width:100%;height:auto;overflow:visible;stroke-width:1.55;stroke-linecap:butt;stroke-linejoin:miter}
+#begin{margin:clamp(23px,3vw,60px) auto 0;border-radius:99px;border:1px solid #fcf8f673;height:clamp(42px,3.8vw,60px);padding:0 1.74em;background:linear-gradient(110deg,#f8f7ff14,#eeeeff08);backdrop-filter:blur(8px);font-size:clamp(12px,.99vw,17px);font-weight:400;letter-spacing:.07em;transition:background .3s,color .3s,border-color .3s;gap:1em}
+#begin svg{width:.9em;height:1.05em;fill:currentColor;stroke:none}
+#begin:hover,#begin:focus-visible{color:#090d14;background:#f6f7fa;border-color:#fff}
+#endType{display:grid;place-items:center;opacity:0}
+#endType>div{position:absolute;top:59.5%;width:min(59vw,35vh,484px)}
+#endType .entropyType{color:#f4f3ef;filter:drop-shadow(0 0 8px #c4deff48);stroke-width:1.46}
+#filmSettings{position:absolute;right:var(--edge);top:max(22px,env(safe-area-inset-top));width:33px;height:33px;color:#dddfe3b5}
+#filmSettings svg{width:21px;height:21px}
+#filmSettings:hover{color:white}
+@media (max-aspect-ratio: 6/5){
+ #coverArt{width:min(73vw,45vh,505px);max-width:none;top:83%;left:50%}
+ #prelude:before{background:linear-gradient(transparent 46%,#02040a15 58%,#010309a3 71%,#01030aef 97%)}
+ .credits{font-size:clamp(9px,1.18vh,12px);margin-bottom:1.96vh}
+ #begin{height:clamp(39px,5.25vh,53px);margin-top:3.26vh;font-size:clamp(12px,1.57vh,15px)}
+ #endType>div{width:min(65vw,31vh)}
+}
+@media (max-height:490px) and (min-aspect-ratio:6/5){
+ .credits{margin-bottom:3.2vh}#begin{height:36px;margin-top:5vh;font-size:11px}
+ #coverArt{width:min(34vw,81vh)}#filmSettings{top:8px;right:10px}
+}
+@media (max-height:522px) and (max-aspect-ratio:6/5){
+ #coverArt{width:min(66vw,43vh);top:81%}#begin{margin-top:2vh;height:33px}
+}
+#endType>div{top:50%;width:100%;text-align:center;line-height:1;font-family:"Helvetica Neue","Segoe UI",Arial,sans-serif;font-weight:300;color:#f5f6f7;text-shadow:0 2px 18px #030816,0 0 42px #050a19;transform:translateY(-50%)}
+#endType .word{font-size:clamp(23px,min(5.5vh,7.5vw),88px);letter-spacing:.49em;padding-left:.49em}
+#endType .artist{font-weight:400;font-size:clamp(9px,min(1.48vh,2.4vw),23px);letter-spacing:.64em;padding-left:.64em;margin-top:clamp(15px,2.75vh,48px);color:#e2e8ef}
+@media (min-aspect-ratio:6/5) {
+ #coverArt{top:73.3%;left:50%;width:clamp(262px,min(36vw,66vh),680px)}
+ #prelude:before{background:radial-gradient(ellipse 32% 38% at 50% 75%,#01040ae6 0%,#01040a9e 48%,transparent 100%),linear-gradient(180deg,#01020814 0%,transparent 46%,#00030b63)}
+}
+@media (max-height:490px) and (min-aspect-ratio:6/5){#coverArt{top:71%;width:min(36vw,69vh);max-width:65vw}}
+</style></head>
+<body class="intro"><canvas id="space" aria-label="ENTROPY · Полёт от первого лица"></canvas>
+<section id="prelude" aria-label="Somnishade · Entropy">
+<div id="coverArt"><div class="credits">SOMNISHADE</div><svg viewBox="0 0 374 41" xmlns="http://www.w3.org/2000/svg" class="entropyType" role="img" aria-label="Entropy"><path d="M27 1.5H1v38h26M1 20h22M57 39.5v-38l29 38v-38M113 1.5h31m-15.5 0v38M173 39.5v-38h14c17 0 17 20 0 20h-14m12 0 15.5 18M314 12.5c0-6-4-11-13-11h-14v38m0-16h14c9 0 13-5 13-11M341 1.5l16 21 16-21m-16 21v17"/><circle cx="243" cy="20.5" r="19.3"/></svg>
+<button id="begin" aria-label="Начать полёт и включить музыку" title="Начать полёт · Пробел"><svg viewBox="0 0 14 16"><path d="M1 1Q1 0 2 .55L13.15 7.2Q14.3 8 13.15 8.8L2 15.45Q1 16 1 15Z"/></svg>Начать полёт</button></div>
+<button id="filmSettings" aria-label="Управление и графика" title="Управление и графика"><svg viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg></button>
+</section>
+<div id="endType" aria-hidden="true"><div><div class="word">ENTROPY</div><div class="artist">SOMNISHADE</div></div></div>
+<div id="interface">
+<header><div id="brand"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="13"/><ellipse cx="20" cy="20" rx="20" ry="5.8" transform="rotate(-37 20 20)"/><circle cx="28" cy="9.8" r="3" fill="#ff503c" stroke="none"/></svg><span>SOMNISHADE</span></div>
+<button class="pill" id="pilot" title="Автоматический полёт под музыку · A"></button>
+<button class="pill" id="cam" title="Выбрать объект"></button>
+<button class="icon" id="hide" title="Скрыть интерфейс · H" data-ico="eye"></button>
+<button class="icon" id="info" title="Управление и графика" data-ico="help"></button></header>
+<div id="tip"><i data-ico="play"></i>Включи трек, чтобы начать полёт</div>
+<div id="toast" role="status"></div><div id="hover"></div>
+<footer><button id="play" class="play" title="Воспроизвести · Пробел"></button>
+<div id="title"><strong>Entropy</strong><small>SOMNISHADE</small></div>
+<div id="timebar" role="slider" aria-label="Позиция в треке" tabindex="0" aria-valuemin="0" aria-valuemax="258"><canvas id="waves"></canvas><span class="timecue" style="left:25.178%" title="Удар по Земле · 1:05 · E"></span><span class="timecue" style="left:36.7903%"></span><span class="timecue" style="left:81.3259%"></span><span class="timecue" style="left:49.183%"></span><span class="timecue" style="left:91.01%" title="Новый свет · 3:55 · R"></span><span id="dropCue" title="Ускорение · 2:37 · J"></span><div id="peek" hidden></div></div>
+<div id="times"><b id="current">0:00</b><span class="end"> &nbsp;/&nbsp; 4:18</span></div>
+<div id="footicons"><button class="pill" id="mix" title="Управление звуком · M"><i data-ico="mix"></i><span>Микс</span></button><div class="separator"></div>
+<button class="icon" id="vol" title="Громкость" data-ico="vol"></button>
+<button class="icon" id="fs" title="Во весь экран · F" data-ico="full"></button></div></footer>
+<div id="views" class="pop above" hidden></div>
+<div id="mixer" class="pop below" hidden><h2>Звуковые слои<button class="icon close" data-ico="x" title="Закрыть"></button></h2>
+<div id="sliders"></div><hr>
+<button class="switch" id="react" role="switch" aria-checked="true">Объекты меняют микс</button>
+<button class="switch" id="loop" role="switch" aria-checked="false">Повтор трека</button>
+<p class="sub">Красные полосы показывают активность слоёв. Партии выделены из стереозаписи и могут частично пересекаться.</p>
+<button class="reset" id="resetMix">Сбросить микс</button></div>
+<div id="sound" class="pop below" hidden></div>
+<div id="help" class="pop above" hidden>
+<h2>Управление<button class="icon close" data-ico="x" title="Закрыть"></button></h2>
+<dl><dt>Потяни</dt><dd>Осмотреться в полёте</dd><dt>Колесо / щипок</dt><dd>Приблизить или отдалить</dd><dt>Касание</dt><dd>Подлететь к объекту. Нажми ещё раз, чтобы вернуться.</dd><dt>Удержание</dt><dd>Согнуть свет и изменить звук. Отпусти, чтобы пустить волну.</dd><dt>Автополёт</dt><dd>Полёт от первого лица в ритме музыки. Потяни для ручного управления. Нажми A, чтобы вернуться.</dd><dt>Клавиши</dt><dd>Пробел — музыка, J — к ускорению, 0–6 — ракурс, H — интерфейс, F — экран, G — притяжение</dd></dl><div class="jumpList"><button data-cue="C">Следующее столкновение <kbd>C</kbd></button><button data-cue="E">Удар по Земле <kbd>E</kbd></button><button data-cue="P">Падение планеты <kbd>P</kbd></button><button data-cue="N">Сверхновая <kbd>N</kbd></button><button data-cue="L">Разрыв спутника <kbd>L</kbd></button><button data-cue="T">У горизонта событий <kbd>T</kbd></button><button data-cue="R">Новый свет <kbd>R</kbd></button></div>
+<hr><button id="calm" class="switch" role="switch" aria-checked="false">Мягкие вспышки и движение</button>
+<div class="sub">Качество графики</div><div class="qset"><button class="sel">Авто</button><button>Лёгкое</button><button>Высокое</button></div>
+<details><summary>Об этой работе</summary><p>Музыка — Somnishade, «Entropy (OST)». Космическая сцена художественная. Для гравитационной линзы рассчитаны траектории света в метрике Шварцшильда.</p><p>Столкновения, разрыв планеты и вспышка сверхновой синхронизированы с музыкой. <a href="https://github.com/mrdoob/three.js/tree/dev/examples/textures/planets" target="_blank" rel="noopener">Three.js</a> · текстуры Земли и Луны. Разделение звука — Demucs.</p></details>
+</div></div>
+<button class="icon" id="showUi" title="Показать интерфейс" data-ico="eye"></button>
+<div id="boot">ENTROPY</div>
+<noscript>Включи JavaScript для запуска этой сцены.</noscript>
+<script>window.addEventListener('error',function(e){if(document.getElementById('boot'))document.getElementById('boot').textContent='Для запуска нужен браузер с WebGL 2. Открой файл в Chrome или Яндекс Браузере с аппаратным ускорением.'})</script>
+<script src="entropy.js" defer></script><!--The MIT License
+
+Copyright © 2010-2024 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+--></body></html>
