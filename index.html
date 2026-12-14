@@ -1630,7 +1630,7 @@
   </style>
 <style id="entropy-feature-style">
 #entropy-feature-section .entropy-feature{grid-column:1/-1;position:relative;display:flex;isolation:isolate;align-items:flex-end;min-height:clamp(540px,53vw,670px);border:1px solid #ffffff20;border-radius:20px;overflow:hidden;background:#05070c;box-shadow:0 30px 90px #0007;color:#fff}
-.entropy-art{position:absolute;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(90deg,#030409a0,transparent 70%),url('/entropy/assets/sky.jpg') center/cover}
+.entropy-art{position:absolute;inset:0;z-index:-1;overflow:hidden;background:#030409}
 .entropy-orbit{position:absolute;width:43%;aspect-ratio:1;top:44%;left:73%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#020306 0 42%,#b5c8df 43%,#8c9caf 44%,#a65644 45%,#eac3a1 46%,#4a2d2a 49%,transparent 62%);filter:drop-shadow(0 0 38px #ad6d4b55)}
 .entropy-orbit:after{content:'';position:absolute;inset:42% -20%;border-radius:50%;border:2px solid #d5c6b8aa;box-shadow:0 0 16px #fc9d77aa;transform:rotate(-25deg)}
 .entropy-live{position:absolute;inset:0;opacity:0;transition:opacity 1s ease;pointer-events:none}.entropy-live.ready{opacity:1}.entropy-live iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
@@ -1675,11 +1675,15 @@
             <a class="btn btn-primary" href="https://t.me/AlexeyevDmitry" target="_blank" rel="noreferrer">Обсудить проект</a>
             <a class="btn btn-ghost" href="#cases">Смотреть кейсы</a>
           </div>
-          <div class="hero-note">Формат: аудит и прототип · проект под ключ · развитие действующей системы</div>
+          
         </div>
       </div>
     </section>
 
+    <section id="entropy-feature-section"><div class="container"><article class="entropy-feature" aria-label="Entropy — Somnishade">
+<a class="entropy-art" href="/entropy/" aria-label="ENTROPY"><div class="entropy-live" aria-hidden="true"></div></a>
+<div class="entropy-top"><span>SOMNISHADE — 2026</span></div>
+<div class="entropy-copy"><div class="entropy-word"><svg viewBox="0 0 374 41" xmlns="http://www.w3.org/2000/svg" class="entropyType" role="img" aria-label="Entropy"><path d="M27 1.5H1v38h26M1 20h22M57 39.5v-38l29 38v-38M113 1.5h31m-15.5 0v38M173 39.5v-38h14c17 0 17 20 0 20h-14m12 0 15.5 18M314 12.5c0-6-4-11-13-11h-14v38m0-16h14c9 0 13-5 13-11M341 1.5l16 21 16-21m-16 21v17"/><circle cx="243" cy="20.5" r="19.3"/></svg></div><h3>Не просто слушай. Войди внутрь.</h3><p>Представь, что музыка — это вселенная. Лети сквозь галактики, приблизься к горизонту событий и меняй звучание одним движением.</p><div class="entropy-actions"><a class="entropy-cta" href="/entropy/">Начать путешествие <span aria-hidden="true">↗</span></a><small>Лучше со звуком</small></div><p class="entropy-credit">Авторская творческая работа. Моя музыка и моя визуализация, созданная с помощью Astra.</p></div></article></div></section>
     <div class="stats-band">
       <div class="container">
         <div class="stats-shell reveal visible">
@@ -1701,10 +1705,7 @@
       </div>
     </div>
 
-    <section id="entropy-feature-section"><div class="container"><article class="entropy-feature" aria-label="Entropy — Somnishade">
-<a class="entropy-art" href="/entropy/" aria-label="ENTROPY"><div class="entropy-orbit" aria-hidden="true"><div class="entropy-core"></div></div><div class="entropy-live" aria-hidden="true"></div></a>
-<div class="entropy-top"><span>SOMNISHADE — 2026</span></div>
-<div class="entropy-copy"><div class="entropy-word"><svg viewBox="0 0 374 41" xmlns="http://www.w3.org/2000/svg" class="entropyType" role="img" aria-label="Entropy"><path d="M27 1.5H1v38h26M1 20h22M57 39.5v-38l29 38v-38M113 1.5h31m-15.5 0v38M173 39.5v-38h14c17 0 17 20 0 20h-14m12 0 15.5 18M314 12.5c0-6-4-11-13-11h-14v38m0-16h14c9 0 13-5 13-11M341 1.5l16 21 16-21m-16 21v17"/><circle cx="243" cy="20.5" r="19.3"/></svg></div><h3>Не просто слушай. Войди внутрь.</h3><p>Представь, что музыка — это вселенная. Лети сквозь галактики, приблизься к горизонту событий и меняй звучание одним движением.</p><div class="entropy-actions"><a class="entropy-cta" href="/entropy/">Начать путешествие <span aria-hidden="true">↗</span></a><small>Лучше со звуком</small></div><p class="entropy-credit">Авторская творческая работа. Моя музыка, визуализация с помощью Astra.</p></div></article></div></section>
+    
     <section id="cases">
       <div class="container">
         <div class="section-head reveal">
@@ -2026,6 +2027,7 @@
     Object.assign(languagePairs,{"Авторский эксперимент · 2026":"Independent experiment · 2026","Музыка, которую можно исследовать.":"Music you can explore.","Я написал трек Entropy под псевдонимом Somnishade и превратил его в интерактивный космический мир. Вместо традиционного клипа — пространство, в котором зритель управляет камерой, исследует объекты и меняет характер звучания.":"I composed Entropy under my Somnishade alias and turned it into an interactive cosmic world. Instead of a conventional music video, the audience can control the camera, explore objects and change the character of the sound.","Моя роль: музыка, концепция, арт-дирекшн и сценарии взаимодействия. Визуализация и браузерный прототип разработаны с помощью Astra (AI): от 3D-сцен и аудиореактивных эффектов до интерфейса и публикации.":"My role: music, concept, art direction and interaction design. I developed the visualization and browser prototype with Astra (AI), from 3D scenes and audio-reactive effects to interface design and deployment.","Авторская музыка":"Original music","Интерактивная 3D-среда":"Interactive 3D world","Открыть эксперимент":"Enter the experience","Лучше со звуком · WebGL":"Best experienced with sound · WebGL"});
     Object.assign(languagePairs,{"Авторский аудиовизуальный эксперимент":"Independent audiovisual experiment","Не просто слушай. Войди внутрь.":"Don’t just listen. Step inside.","Представь, что музыка — это вселенная. Лети сквозь галактики, приблизься к горизонту событий и меняй звучание одним движением.":"Imagine music as a universe. Fly through galaxies, approach the event horizon and reshape the sound with a single gesture.","Я создаю музыку под псевдонимом Somnishade. Entropy — мой трек, идея и арт-дирекшн. Интерактивный мир создан с помощью модели OpenAI Astra.":"I create music as Somnishade. Entropy is my original track, concept and art direction. The interactive world was built with the OpenAI Astra model.","Начать путешествие":"Begin the journey","Лучше со звуком":"Sound on"});
     Object.assign(languagePairs,{"Авторская творческая работа. Моя музыка, визуализация с помощью Astra.":"An original creative work. My music, visuals made with Astra."});
+    Object.assign(languagePairs,{"Авторская творческая работа. Моя музыка и моя визуализация, созданная с помощью Astra.":"An original creative work. My music and my visualization, created with Astra."});
     let currentLanguage = 'en';
     const translatableAttributes = ['aria-label','alt','title','content','href'];
     const originalTextNodes = new WeakMap();
@@ -2434,7 +2436,7 @@
 <script>
 (()=>{const host=document.querySelector('.entropy-live');if(!host||matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver'in window))return;let frame=null,active=false;
 window.addEventListener('message',e=>{if(e.origin===location.origin&&frame&&e.source===frame.contentWindow&&e.data==='entropy-preview-ready'){host.classList.add('ready');frame.contentWindow.postMessage({entropyPreviewActive:active},location.origin)}});
-new IntersectionObserver(entries=>{active=entries[0].isIntersecting;if(active&&!frame){frame=document.createElement('iframe');frame.title='Entropy live 3D preview';frame.tabIndex=-1;frame.setAttribute('aria-hidden','true');frame.src='/entropy/?preview=1';host.append(frame)}if(frame)frame.contentWindow?.postMessage({entropyPreviewActive:active},location.origin)},{rootMargin:'100px'}).observe(host);
+new IntersectionObserver(entries=>{active=entries[0].isIntersecting;if(active&&!frame){frame=document.createElement('iframe');frame.title='Entropy live 3D preview';frame.tabIndex=-1;frame.setAttribute('aria-hidden','true');frame.src='/entropy/?preview=1';host.append(frame)}if(frame)frame.contentWindow?.postMessage({entropyPreviewActive:active},location.origin)},{rootMargin:'600px'}).observe(host);
 })();
 </script></body>
 </html>
