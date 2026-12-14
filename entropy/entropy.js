@@ -5172,7 +5172,7 @@ function leaveIntro(){
  document.body.classList.remove('intro');
  if(document.activeElement&&openingNode.contains(document.activeElement))document.activeElement.blur();
 }
-_t('begin').onclick=()=>{leaveIntro();on();Gu()};
+_t('begin').onclick=()=>{if(!assetsReady)return;leaveIntro();on();Gu()};
 _t('filmSettings').onclick=()=>{leaveIntro();on("help")};
 function M_(){
  if(isOpening&&(ge||ne>0||si||As||de||!Be)){
@@ -5256,10 +5256,14 @@ function U_(){if(jt)return;jt=new(window.AudioContext||window.webkitAudioContext
 // The original four Ogg streams are grouped per cue to share a single download.
 // Decoded buffers are retained for only the current and upcoming segments.
 const packets=new Map();
+const fullExperience=!window.entropyPreview;
+let assetsReady=!fullExperience;
+let loadedPackets=0;
+function bootProgress(){const b=_t("boot");if(b&&fullExperience)b.textContent="ENTROPY · "+Math.min(96,Math.round(loadedPackets/Math.ceil(Xe.dur/Ii)*96))+"%";}
 async function fetchSound(index){
  const src='assets/sound-'+String(index).padStart(2,'0')+'.bin';
  for(let attempt=0;attempt<3;attempt++){
-   const ctl=new AbortController(),timeout=setTimeout(()=>ctl.abort(),8500);
+   const ctl=new AbortController(),timeout=setTimeout(()=>ctl.abort(),45000);
    try{
     const response=await fetch(src,{signal:ctl.signal});
     if(!response.ok)throw Error('HTTP '+response.status);
@@ -5286,16 +5290,21 @@ function packet(index){
  return packets.get(index);
 }
 function trimPackets(now){
+ if(fullExperience)return;
  for(const i of packets.keys())if((i<now-1||i>now+2)&&!(uc&&i===0))packets.delete(i);
 }
-packet(0).catch(()=>{});
+const audioReady=fullExperience?(async()=>{let index=0;const count=Math.ceil(Xe.dur/Ii);await Promise.all(Array.from({length:3},async()=>{while(index<count){const k=index++;await packet(k);loadedPackets++;bootProgress();}}));})():Promise.resolve();
+// Attach a handler immediately; boot still receives the original rejection.
+audioReady.catch(()=>{});
+let offlineDecoder;
+function predecodeContext(){return offlineDecoder||(offlineDecoder=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(2,1,48000));}
 function zu(i){
  if(!vs.has(i)){
   const job=packet(i).then(data=>{
    const view=new DataView(data);let offset=16;
    return Promise.all([0,1,2,3].map(k=>{
     const start=offset;offset+=view.getUint32(k*4,true);
-    return jt.decodeAudioData(data.slice(start,offset));
+    return (jt||predecodeContext()).decodeAudioData(data.slice(start,offset));
    }));
   });
   vs.set(i,job);
@@ -5312,11 +5321,11 @@ function Vu(){if(!ge||kn||!jt)return;let i=Ac(),t=Math.floor(i/Ii),e=ri;
  trimPackets(t);
  if((t+2)*Ii<Xe.dur && (t+1)*Ii-i<7.5)packet(t+2).catch(()=>{});
  if(uc && Xe.dur-i<9)packet(0).catch(()=>{});
- for(let n=t;n<=t+1&&n*Ii<Xe.dur;n++)Di.has(n)||Aa.has(n)||(Aa.add(n),zu(n).then(s=>{e===ri&&(Aa.delete(n),ku(n,s))}).catch(s=>{e===ri&&Hu(s)}));for(let n of vs.keys())(n<t||n>t+1)&&vs.delete(n);for(let n of Di.keys())if(n<t&&i>t*Ii+.20)Di.delete(n)}setInterval(Vu,420);
-function Hu(i){console.error(i),kn=!1,ge=!1,ri++,Tc(),js(),Rc("\u0411\u0440\u0430\u0443\u0437\u0435\u0440 \u043D\u0435 \u0441\u043C\u043E\u0433 \u043E\u0442\u043A\u0440\u044B\u0442\u044C \u0437\u0432\u0443\u043A. \u041F\u043E\u043F\u0440\u043E\u0431\u0443\u0439 Chrome \u0438\u043B\u0438 \u042F\u043D\u0434\u0435\u043A\u0441 \u0411\u0440\u0430\u0443\u0437\u0435\u0440.",8e3)}async function ci(i){let t=++ri;ne=i>=Xe.dur-.05?0:i,ge=!0,kn=!0,js();if(ne===0&&de===0){Ui=Uu(0,an);Ms=0;Li=49}try{U_();let e=jt.resume();Tc(),Aa.clear();let n=Math.floor(ne/Ii);
+ for(let n=t;n<=t+2&&n*Ii<Xe.dur;n++)Di.has(n)||Aa.has(n)||(Aa.add(n),zu(n).then(s=>{e===ri&&(Aa.delete(n),ku(n,s))}).catch(s=>{e===ri&&Hu(s)}));for(let n of vs.keys())(n<t||n>t+2)&&vs.delete(n);for(let n of Di.keys())if(n<t&&i>t*Ii+.20)Di.delete(n)}setInterval(Vu,420);
+function Hu(i){console.error(i),kn=!1,ge=!1,ri++,Tc(),js(),Rc("\u0411\u0440\u0430\u0443\u0437\u0435\u0440 \u043D\u0435 \u0441\u043C\u043E\u0433 \u043E\u0442\u043A\u0440\u044B\u0442\u044C \u0437\u0432\u0443\u043A. \u041F\u043E\u043F\u0440\u043E\u0431\u0443\u0439 Chrome \u0438\u043B\u0438 \u042F\u043D\u0434\u0435\u043A\u0441 \u0411\u0440\u0430\u0443\u0437\u0435\u0440.",8e3)}async function ci(i){if(!assetsReady||window.entropyPreview)return;let t=++ri;ne=i>=Xe.dur-.05?0:i,ge=!0,kn=!0,js();if(ne===0&&de===0){Ui=Uu(0,an);Ms=0;Li=49}try{U_();let e=jt.resume();Tc(),Aa.clear();let n=Math.floor(ne/Ii);
 trimPackets(n);
-for(const k of vs.keys())if(k<n||k>n+1)vs.delete(k);
-const next=(n+1)*Ii,nearBoundary=next<Xe.dur&&next-ne<2.7;
+for(const k of vs.keys())if(k<n||k>n+2)vs.delete(k);
+const next=(n+1)*Ii,nearBoundary=next<Xe.dur;
 const [s,follow]=await Promise.all([zu(n),nearBoundary?zu(n+1):null,e]);
 if(t!==ri)return;
 Qs=jt.currentTime+.062;wc=ne;kn=false;ku(n,s);
@@ -6417,14 +6426,17 @@ async function warmGPU(){
    for(const obj of programs){rn.compile(obj,le);await afterPaint()}
  }
 }
-const prepareGPU=warmGPU().catch(e=>console.warn('WebGL',e));
-Promise.all([prepareGPU,...Cu]).then(async()=>{
+const prepareGPU=warmGPU();
+Promise.all([prepareGPU,...Cu,audioReady.then(async()=>{if(fullExperience){await Promise.all([zu(0),zu(1)]);}})]).then(async()=>{
  for(const key of ['sky','stone','gas','ocean','spiral','path','moon','vapor']){
   rn.initTexture(kt(key));if(key==='sky'||key==='stone')await afterPaint();
  }
+ if(fullExperience){const b=_t("boot");if(b)b.textContent="ENTROPY · 100%";}
  restartTiming();
  requestAnimationFrame(i=>{
+  _u=i; C_(.001); M_();
+  assetsReady=true;
   Ou(i);
   _t("boot")?.remove();if(window.entropyPreview)parent.postMessage("entropy-preview-ready",location.origin);
  });
-}).catch(i=>{console.error(i),_t("boot").textContent="\u041E\u0448\u0438\u0431\u043A\u0430 \u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0438 \u0442\u0435\u043A\u0441\u0442\u0443\u0440"});})();
+}).catch(i=>{console.error(i);const b=_t("boot");if(b){b.textContent="Ошибка загрузки · Нажмите для повтора";b.style.cursor="pointer";b.setAttribute("role","button");b.tabIndex=0;b.onclick=()=>location.reload();b.onkeydown=e=>{if(e.key==="Enter"||e.key===" ")location.reload()};}});})();
