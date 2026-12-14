@@ -5199,7 +5199,7 @@ function Nu(i){Ui=Uu(Math.atan2(i.x,-i.z),an),Ms=Math.asin(i.y)}
 var Fu=1,sc=0,rc=0,ac=0,oc=0,Sa=0;Ft("shutter",new Mt);
 function ws(i,t=!0){de=i,t&&(Be=!1),i?Nu(kt(xs[i])):(Ms=0,Ui=Uu(0,an)),Li=A_[i],_s=1,Ts(),Du=Le,Fu=(t?1.06:1.72)+Math.abs(Ui-an)*.49,Sa=0}
 var E_=[2.56,10.42,20.16,29.97,33.85,41.18,49.38,56.18,60.9,64.7,72.4,80.08,87.74,95.46,103.1,110.8,118.46,125.66,132.39,140.05,147.75,153.04,158.55,162.95,168.39,176,182.69,190.31,195.07,199.82,205.49,209.28,217.88,229.9,233.94,247.52],R_=[10.42,33.85,49.38,64.7,95.43,125.66,158.55,176,190.31,209.28,233.94,247.52],wa=[[0,0]];
-function lc(i,t){let e=100;for(let n=t.length-1;n>=0;n--)if(i>=t[n]){e=i-t[n];break}return e}
+function lc(i,t){let lo=0,hi=t.length;while(lo<hi){const m=(lo+hi)>>>1;if(t[m]<=i)lo=m+1;else hi=m;}return lo?i-t[lo-1]:100}
 function Pi(i){let t=ne*60,e=Math.floor(t)*8;return we(gu[e+i]||0,gu[e+8+i]||0,t%1)/255}
 const mainLook=new Fi(),camTarget=new Fi(),offsetEye=new Fi(),shotQuaternion=new Mn(),collisionRoll=new Mn();
 function C_(i){let t=ge&&!kn;t&&(ne=Ac(),ne>=Xe.dur-.005&&N_());let e=endingClock(ne),n=e,s=Pi(4),r=Pi(0),a=Pi(1),o=Pi(2),l=Pi(6),c=Pi(5),h=lc(e,E_),f=lc(e,R_),d=Ss?.31:1;if(Be){let dt=latestCue(wa,wt=>wt[0]<=e)[1];dt!==de&&ws(dt,!1)}let u=1-Math.exp(-i*3.1),_=1-Math.exp(-i*6.2),y=1-Math.exp(-i*13);qe=we(qe,t?1:0,u);
@@ -5340,7 +5340,7 @@ function N_(){
  else if(keepDark){_t("interface").classList.add("idle");document.body.classList.add("cinema")}
 }
 function F_(i){i=Qt(i,0,Xe.dur),ge?ci(i):ne=i}
-function bn(i,t,e=.05){i&&Math.abs((i._to??-10)-t)>1e-4&&(i.setTargetAtTime(t,jt.currentTime,e),i._to=t)}
+function bn(i,t,e=.05){if(i&&Math.abs((i._to??-10)-t)>1e-4){const now=jt.currentTime;if(i._automationStart!==undefined){const start=i._automationStart,elapsed=Math.max(0,now-start),value=i._to+(i._automationValue-i._to)*Math.exp(-elapsed/i._automationTau);i.cancelScheduledValues(now);i.setValueAtTime(value,now);i._automationValue=value;}else{i._automationValue=i.value;}i.setTargetAtTime(t,now,e);i._automationStart=now;i._automationTau=e;i._to=t;}}
 function O_(i,t){if(!Ye)return;Ye.tracks.forEach((l,c)=>bn(l.gain,zn[c],.032));let e=Ni?t*ba:0,n=Ni?.108*Math.sin(an)+.048*Ks+.16*sn*(kt("pin").x*2-1):0;Ye.pans.forEach((l,c)=>bn(l.pan,n*[.3,-.88,1,-.66][c],.095));let s=sn*ba,r=i===1||i===5?e:0,a=i===2||i===4||i===6?e:0,o=Math.exp(-(Le-bs)*3.3)*ba;bn(Ye.filter.frequency,Math.max(385,20800*Math.exp(-1.43*r-3.68*s-.66*o)),.057),bn(Ye.hp.frequency,17.3+a*94+o*50,.07),bn(Ye.wet.gain,.21*r+.49*s+.16*o),bn(Ye.dry.gain,1-.133*r-.41*s-.071*o),bn(Ye.feedback.gain,.29+.3*s+.1*a),bn(Ye.fxin.gain,.24*a+.11*e+.42*s+.19*o),bn(Ye.vol.gain,Ra,.03)}
 var B_={play:'<path d="M7 3.8 21 12 7 20.2Z"/>',pause:'<path d="M6 4h4.5v16H6zM14 4h4.5v16H14z"/>',wait:'<path d="M21 12a9 9 0 1 1-9-9"/>',eye:'<path d="M2 12q10-15 20 0-10 15-20 0z"/><circle cx="12" cy="12" r="3.3"/>',help:'<circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.1 2.8c-1 .6-1.1 1-1.1 2M12 17v.13"/>',vol:'<path d="M3 9h4l5-4v14l-5-4H3zM16 8.5q3 3.5 0 7M19 5.5q5.5 6.5 0 13"/>',mute:'<path d="M3 9h4l5-4v14l-5-4H3zM16 10l5 5M21 10l-5 5"/>',mix:'<path d="M3 5h4m4 0h10M3 12h10m4 0h4M3 19h5m4 0h9"/><circle cx="9" cy="5" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="10" cy="19" r="2"/>',full:'<path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/>',exit:'<path d="M9 3v6H3m18 0h-6V3M3 15h6v6m6 0v-6h6"/>',x:'<path d="m6 6 12 12M6 18 18 6"/>',down:'<path d="m6 9 6 6 6-6"/>',mouse:'<rect x="5.5" y="2" width="13" height="20" rx="6.5"/><path d="M12 6v4"/>',auto:'<path d="m9 2 2.5 6.5L18 11l-6.5 2.5L9 20l-2.5-6.5L0 11l6.5-2.5ZM19 2v5M16.5 4.5h5M19 15v6m-3-3h6"/>',home:'<path d="m2 12 10-9 10 9M5 10v10h14V10M10 20v-6h4v6"/>',hole:'<circle cx="12" cy="12" r="7"/><path d="M2 15q10-4 20-6M5 13q.5-13 14-4"/>',orbit:'<circle cx="12" cy="12" r="7"/><ellipse cx="12" cy="12" rx="11" ry="3" transform="rotate(-32 12 12)"/>',planet:'<circle cx="12" cy="12" r="9"/><path d="M8 4c6 4 11 7 6 16"/>',moon:'<path d="M19 18A9 9 0 1 1 11 3a9 9 0 0 0 8 15Z"/>',galaxy:'<path d="M3 12c.5-10 17-11 17 0 0 8-11 9-12 2-.5-4 5-6 7-3M21 12c0 11-17 11-17 0 0-9 12-9 12-2 .5 5-5 6-7 3"/>'},ai=i=>'<svg aria-hidden="true" viewBox="0 0 24 24">'+B_[i]+"</svg>";document.querySelectorAll("[data-ico]").forEach(i=>{i.innerHTML=ai(i.dataset.ico),i.tagName==="I"&&(i.style.display="flex")});var Wu=["home","hole","galaxy","planet","moon","moon","orbit"],As="",si=!1,yu,Mu,bu=!1,Xu=i=>Math.floor(i/60)+":"+String(Math.floor(i%60)).padStart(2,"0");
 function Rc(i,t=2300){_t("toast").innerText=i,_t("toast").style.opacity=1,clearTimeout(yu),yu=setTimeout(()=>_t("toast").style.opacity=0,t)}
@@ -5548,7 +5548,7 @@ function cameraCues(t,zoom,event){
  const matterEvent=event||climaxes.find(e=>e[0]!==65&&t>=e[0]&&t<e[0]+6.42);
  intersectAtPeak(matterEvent,t,Ss?.33:1);
  motes.visible=debris.visible;
- if(motes.visible)motes.geometry.setDrawRange(0,ii<.74?460:1180);
+ if(motes.visible){const count=ii<.74?460:1180;if(motes.geometry.drawRange.count!==count)motes.geometry.setDrawRange(0,count);}
  if(ne<230)updateStream(t);
 }
 
@@ -6029,6 +6029,8 @@ const terraRun=sampleRun(alongRun,65);
 function updateStream(t){
  const travel=kt('driftDist'),clearing=easeFlight(t,152.4,157);
  const sw=1/le.projectionMatrix.elements[0],sh=1/le.projectionMatrix.elements[5];
+ const m=le.matrixWorldInverse.elements,fx=flowAxis.x,fy=flowAxis.y,fz=flowAxis.z;
+ const mx=m[0]*fx+m[4]*fy+m[8]*fz,my=m[1]*fx+m[5]*fy+m[9]*fz,mz=m[2]*fx+m[6]*fy+m[10]*fz;
  const sideX=Math.hypot(sw,1),sideY=Math.hypot(sh,1);
  for(const {mesh,attr,tracks,small} of streams){
    mesh.visible=small||t<157;
@@ -6049,11 +6051,10 @@ function updateStream(t){
        if(end<596)offset+=Math.max(0,594-end)*clearing*clearing;
      }
      if(Math.abs(offset)>524)continue;
-     const p=streamSight.copy(flowAxis).multiplyScalar(offset);
-     p.y+=3.45+y;p.z-=z;
-     p.applyMatrix4(le.matrixWorldInverse);
-     const r=1.84*size;
-     if(p.z>r||p.z< -480-r||Math.abs(p.x)>-p.z*sw+sideX*r||Math.abs(p.y)>-p.z*sh+sideY*r)continue;
+     const yy=3.45+y;
+     const px=mx*offset+m[4]*yy-m[8]*z+m[12],py=my*offset+m[5]*yy-m[9]*z+m[13],pz=mz*offset+m[6]*yy-m[10]*z+m[14];
+     const r=1.84*size+1e-8;
+     if(pz>r||pz< -480-r||Math.abs(px)>-pz*sw+sideX*r||Math.abs(py)>-pz*sh+sideY*r)continue;
      attr.setXYZW(j++,offset,y,z,size);
    }
    mesh.geometry.instanceCount=j;
@@ -6076,11 +6077,9 @@ function supportPoint(obj,n,base,angle){
  obj.quaternion.copy(base).multiply(new Mn().setFromAxisAngle(axisX,angle));
  const dir=n.clone().applyQuaternion(obj.quaternion.clone().invert());
  let sup=-1e30;
- const a=obj.geometry.attributes.position;
- for(let j=0;j<a.count;j++){
-  const d=a.getX(j)*dir.x+a.getY(j)*dir.y+a.getZ(j)*dir.z;
-  if(d>sup){sup=d;bestSupport.fromBufferAttribute(a,j)}
- }
+ const a=obj.geometry.attributes.position.array,dx=dir.x,dy=dir.y,dz=dir.z;let best=0;
+ for(let j=0;j<a.length;j+=3){const d=a[j]*dx+a[j+1]*dy+a[j+2]*dz;if(d>sup){sup=d;best=j;}}
+ bestSupport.set(a[best],a[best+1],a[best+2]);
  return bestSupport.clone().multiplyScalar(obj.scale.x).applyQuaternion(obj.quaternion);
 }
 const impactor=new Me(fragmentShape(33,928),new Ce({uniforms:Sn,
@@ -6105,12 +6104,10 @@ function groundImpact(t,energy,soft){
  impactor.rotation.set(.86+.83*d,-1.62-.525*d,.24+.35*d);
  impactor.scale.setScalar(entryRadius*(1.-easeFlight(d,0,.095)));
  entryAxis.copy(path).applyQuaternion(frontRotation.copy(impactor.quaternion).invert());
- const pos=impactor.geometry.attributes.position;
- let far=Infinity;
- for(let k=0;k<pos.count;k++){
-  const w=entryAxis.x*pos.getX(k)+entryAxis.y*pos.getY(k)+entryAxis.z*pos.getZ(k);
-  if(w<far){far=w;lastVertex.fromBufferAttribute(pos,k)}
- }
+ const pos=impactor.geometry.attributes.position,arr=pos.array,ax=entryAxis.x,ay=entryAxis.y,az=entryAxis.z;
+ let far=Infinity,best=0;
+ for(let k=0;k<arr.length;k+=3){const w=ax*arr[k]+ay*arr[k+1]+az*arr[k+2];if(w<far){far=w;best=k;}}
+ lastVertex.set(arr[best],arr[best+1],arr[best+2]);
  // Translate along the track without tracking the changing support
  // point across the sky until the last frames of atmospheric entry.
  const anchor=easeFlight(d,-.28,-.028);
@@ -6420,23 +6417,23 @@ js();Ts();Ic(!0);kt("pin").set(.5,.5);
 const afterPaint=()=>new Promise(resolve=>requestAnimationFrame(resolve));
 async function warmGPU(){
  const programs=[Eu,nr,x_,y_,rebirth];
- if(rn.extensions.has('KHR_parallel_shader_compile')){
-   await Promise.all(programs.map(obj=>rn.compileAsync(obj,le)));
- }else{
-   for(const obj of programs){rn.compile(obj,le);await afterPaint()}
- }
+ const hidden=[];nr.traverse(o=>{if(o.visible===false){hidden.push(o);o.visible=true;}});
+ try{if(rn.extensions.has('KHR_parallel_shader_compile')){await Promise.all(programs.map(obj=>rn.compileAsync(obj,le)));}else{for(const obj of programs){rn.compile(obj,le);await afterPaint();}}}finally{for(const o of hidden)o.visible=false;}
 }
 const prepareGPU=warmGPU();
-Promise.all([prepareGPU,...Cu,audioReady.then(async()=>{if(fullExperience){await Promise.all([zu(0),zu(1)]);}})]).then(async()=>{
+Promise.all([prepareGPU,...Cu,audioReady.then(async()=>{if(fullExperience){await zu(0);await zu(1);offlineDecoder=undefined;}})]).then(async()=>{
  for(const key of ['sky','stone','gas','ocean','spiral','path','moon','vapor']){
   rn.initTexture(kt(key));if(key==='sky'||key==='stone')await afterPaint();
  }
  if(fullExperience){const b=_t("boot");if(b)b.textContent="ENTROPY · 100%";}
+ // Allocate every post-processing framebuffer before revealing the launch screen.
+ for(const target of [ys,..._c]){rn.setRenderTarget(target);rn.clear();}
+ rn.setRenderTarget(null);
  restartTiming();
  requestAnimationFrame(i=>{
   _u=i; C_(.001); M_();
   assetsReady=true;
-  Ou(i);
+  _u=performance.now();requestAnimationFrame(Ou);
   _t("boot")?.remove();if(window.entropyPreview)parent.postMessage("entropy-preview-ready",location.origin);
  });
 }).catch(i=>{console.error(i);const b=_t("boot");if(b){b.textContent="Ошибка загрузки · Нажмите для повтора";b.style.cursor="pointer";b.setAttribute("role","button");b.tabIndex=0;b.onclick=()=>location.reload();b.onkeydown=e=>{if(e.key==="Enter"||e.key===" ")location.reload()};}});})();
