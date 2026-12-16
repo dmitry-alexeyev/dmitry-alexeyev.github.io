@@ -1652,18 +1652,17 @@
 </script>
 <!-- /Yandex.Metrika counter -->
 <style id="portrait-cover-style">
-.portrait-cover{padding:24px 0 0;position:relative}
-.portrait-cover .portrait-shell{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(520px,53vw,690px);border:1px solid rgba(218,226,239,.12);border-radius:28px;background:#0b141e;display:flex;align-items:flex-end}
-.portrait-cover .portrait-image{position:absolute;inset:0 0 0 auto;width:62%;height:100%;object-fit:cover;object-position:50% 24%;z-index:-3}
-.portrait-cover .portrait-shell:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#090e15 0%,rgba(9,14,21,.98) 24%,rgba(9,14,21,.78) 44%,rgba(9,14,21,.10) 68%,transparent 100%),linear-gradient(0deg,#090e15 0%,rgba(9,14,21,.82) 10%,transparent 46%);z-index:-2}
-.portrait-cover .portrait-copy{padding:clamp(28px,5.2vw,72px);width:100%;max-width:760px;text-align:left}
-.portrait-cover .portrait-label{display:flex;align-items:center;gap:10px;color:#a6b1c1;font-size:12px;letter-spacing:.13em;text-transform:uppercase;margin-bottom:22px}
-.portrait-cover .portrait-label:before{content:"";width:7px;height:7px;border-radius:50%;background:#c75765;box-shadow:0 0 18px rgba(199,87,101,.5)}
-.portrait-cover .portrait-heading{font:inherit;font-size:clamp(36px,5.1vw,68px);font-weight:500;line-height:1.04;letter-spacing:-.055em;color:#fff;margin:0 0 22px;max-width:650px}
-.portrait-cover .portrait-heading span{display:block;color:#a7bacd}
-.portrait-cover .portrait-description{max-width:490px;color:#b6c1d0;font-size:clamp(15px,1.35vw,18px);font-weight:300;line-height:1.65;margin:0}
-.portrait-cover .portrait-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
-@media(max-width:700px){.portrait-cover{padding-top:12px}.portrait-cover .portrait-shell{min-height:670px;border-radius:22px}.portrait-cover .portrait-image{width:100%;height:100%;object-position:50% 12%}.portrait-cover .portrait-shell:before{background:linear-gradient(0deg,#090e15 0%,rgba(9,14,21,.96) 24%,rgba(9,14,21,.73) 40%,transparent 73%)}.portrait-cover .portrait-copy{padding:26px 22px}.portrait-cover .portrait-heading{font-size:clamp(33px,8.5vw,47px);margin-bottom:14px}.portrait-cover .portrait-label{margin-bottom:13px;font-size:10px}.portrait-cover .portrait-actions{margin-top:20px;gap:8px}.portrait-cover .portrait-actions .btn{width:auto;flex:1;padding:0 12px;font-size:12px;min-height:44px}}
+.portrait-cover{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:flex-end;min-height:clamp(580px,calc(92vh - 74px),900px);width:100%;margin:0;padding:0;background:#080b10}
+.portrait-cover .portrait-image{position:absolute;inset:0 0 0 auto;width:65%;height:100%;object-fit:cover;object-position:50% 24%;z-index:-3}
+.portrait-cover:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#080b10 0%,rgba(8,11,16,.96) 24%,rgba(8,11,16,.73) 46%,rgba(8,11,16,.12) 72%,transparent 100%),linear-gradient(0deg,#080b10 0%,rgba(8,11,16,.75) 9%,transparent 43%)}
+.portrait-cover:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 18% 44%,rgba(45,95,159,.38),transparent 47%),radial-gradient(ellipse at 57% 47%,rgba(159,49,68,.25),transparent 42%);filter:blur(16px)}
+.portrait-cover .portrait-copy{width:min(100% - 40px,1180px);margin:0 auto;padding:75px 0 65px;text-align:left}
+.portrait-cover .portrait-heading{font-family:inherit;font-size:clamp(30px,3.8vw,56px);font-weight:300;line-height:1.13;letter-spacing:-.045em;color:#fff;margin:26px 0;max-width:760px}
+.portrait-cover .portrait-heading .title-line{display:block}
+.portrait-cover .portrait-heading .title-line+.title-line{margin-top:5px}
+.portrait-cover .portrait-description{max-width:660px;color:#b6c1d0;font-size:clamp(15px,1.35vw,19px);font-weight:300;line-height:1.74;margin:0}
+.portrait-cover .portrait-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+@media(max-width:700px){.portrait-cover{min-height:740px}.portrait-cover .portrait-image{width:100%;height:100%;object-position:50% 12%}.portrait-cover:before{background:linear-gradient(0deg,#080b10 0%,rgba(8,11,16,.97) 23%,rgba(8,11,16,.85) 39%,transparent 73%)}.portrait-cover:after{background:radial-gradient(ellipse at 20% 72%,rgba(45,95,159,.34),transparent 48%),radial-gradient(ellipse at 90% 78%,rgba(159,49,68,.23),transparent 42%)}.portrait-cover .portrait-copy{width:calc(100% - 36px);padding:24px 0 36px}.portrait-cover .portrait-heading{font-size:clamp(26px,6.8vw,42px);margin:16px 0}.portrait-cover .portrait-description{font-size:14px;line-height:1.6}.portrait-cover .portrait-actions{margin-top:20px;gap:8px}.portrait-cover .portrait-actions .btn{width:auto;flex:1;padding:0 12px;font-size:12px;min-height:44px}}
 </style>
 </head>
 <body>
@@ -1691,18 +1690,15 @@
 
   <main id="main-content">
     <section class="portrait-cover" aria-label="Дмитрий Алексеев">
-      <div class="container">
-        <div class="portrait-shell">
-          <img class="portrait-image" src="images/5420278612394448148.jpg" alt="Дмитрий Алексеев" fetchpriority="high" decoding="async">
-          <div class="portrait-copy">
-            <div class="portrait-label">Дмитрий Алексеев</div>
-            <h2 class="portrait-heading">Маркетинг, продукты<span>и искусственный интеллект.</span></h2>
-            <p class="portrait-description">Создаю цифровые продукты, развиваю промышленный B2B и внедряю ИИ в бизнес-процессы.</p>
-            <div class="portrait-actions"><a class="btn btn-primary" href="https://t.me/AlexeyevDmitry" target="_blank" rel="noreferrer">Обсудить проект</a><a class="btn btn-ghost" href="#cases">Смотреть кейсы</a></div>
-          </div>
-        </div>
-      </div>
-    </section>
+  <img class="portrait-image" src="images/5420278612394448148.jpg" alt="Дмитрий Алексеев" fetchpriority="high" decoding="async">
+  <div class="portrait-copy"><div class="eyebrow"><i></i>Сайт-визитка · Алексеев Дмитрий</div>
+          <h2 class="portrait-heading"><span class="title-line">Маркетолог. Аналитик. CPO.</span><span class="title-line"><span class="title-accent">AI-интегратор.</span> Project Manager.</span></h2>
+          <p class="portrait-description">Специализируюсь на маркетинге, бизнес-аналитике, управлении проектами и цифровыми продуктами в промышленности, производстве и сфере Engineering &amp; Deep Tech. Внедряю искусственный интеллект в продажи и бизнес-процессы.</p>
+          <div class="portrait-actions">
+            <a class="btn btn-primary" href="https://t.me/AlexeyevDmitry" target="_blank" rel="noreferrer">Обсудить проект</a>
+            <a class="btn btn-ghost" href="#cases">Смотреть кейсы</a>
+          </div></div>
+</section>
 
     <section class="hero">
       <div class="container">
