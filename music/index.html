@@ -13,7 +13,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308090c'/%3E%3Cpath d='M12 32h6l4-14 5 27 6-33 6 35 5-20 4 5h4' fill='none' stroke='%23f5f5f5' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../fonts/fonts.css">
 <link rel="stylesheet" href="music.css">
-<script src="tracks.js" defer></script><script src="player.js" defer></script>
+<script src="tracks.js" defer></script><script src="visuals.js" defer></script><script src="player.js" defer></script>
 </head>
 <body>
 <div class="shell">
@@ -30,7 +30,7 @@
 <section class="deck" aria-label="Music player and track list">
 <div class="player">
 <div class="player-top"><span><i class="live-dot"></i><span id="playerState">READY TO PLAY</span></span><span class="player-no" id="trackIndex">01 / 08</span></div>
-<div class="art-wrap"><img id="cover" src="art/entropy.svg" alt="Entropy artwork" width="640" height="640"><div class="cover-glass"></div><div class="cover-indicator"><span></span><span></span><span></span><span></span><span></span></div></div>
+<div class="art-wrap"><img id="cover" src="art/entropy.svg" alt="Entropy artwork" width="640" height="640"><canvas id="motionCover" width="640" height="640" aria-hidden="true"></canvas><div class="cover-glass"></div><div class="cover-indicator"><span></span><span></span><span></span><span></span><span></span></div></div>
 <div class="now"><div><h2 id="nowTitle">Entropy</h2><p id="nowArtist">SOMNISHADE <span>·</span> Original</p></div><button class="icon-btn" id="repeat" type="button" title="Repeat track" aria-label="Repeat track" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m17 2 4 4-4 4M3 11V8a2 2 0 0 1 2-2h16M7 22l-4-4 4-4m14-1v3a2 2 0 0 1-2 2H3"/></svg></button></div>
 <div class="wavebox"><div class="wave" id="wave" aria-hidden="true"></div><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Playback position"></div>
 <div class="times"><span id="elapsed">0:00</span><span id="duration">3:46</span></div>

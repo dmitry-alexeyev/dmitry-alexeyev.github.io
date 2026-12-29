@@ -16,7 +16,7 @@ function makeRows(){
    const li=document.createElement('li'),button=document.createElement('button');button.type='button';button.className='track-row';button.dataset.index=i;
    button.setAttribute('aria-label',track.title+' — '+clock(track.seconds));
    const num=document.createElement('span');num.className='track-num';num.innerHTML='<span class="row-index">'+String(i+1).padStart(2,'0')+'</span>'+rowPath;
-   const img=document.createElement('img');img.src=track.art;img.alt='';img.width=42;img.height=42;img.loading='lazy';img.decoding='async';
+   const img=document.createElement('img');img.src=window.SomnishadeArt?.thumbnail(track)||track.art;img.alt='';img.width=42;img.height=42;img.loading='lazy';img.decoding='async';
    const details=document.createElement('span');details.className='track-text';const title=document.createElement('span');title.className='track-title';title.textContent=track.title;const sub=document.createElement('span');sub.className='track-sub';sub.textContent='SOMNISHADE · '+kindName(track);details.append(title,sub);
    const dur=document.createElement('span');dur.className='track-time';dur.textContent=clock(track.seconds);
    button.append(num,img,details,dur);button.addEventListener('click',()=>i===index?toggle():choose(i,true));li.append(button);frag.append(li);
@@ -44,7 +44,7 @@ function syncState(status){
 }
 function metadata(){if('mediaSession' in navigator&&'MediaMetadata'in window)try{const track=tracks[index];navigator.mediaSession.metadata=new MediaMetadata({title:track.title,artist:'SOMNISHADE',album:'Sound Archive',artwork:[{src:new URL(track.art,location.href).href}]})}catch{}}
 function render(){
- const track=tracks[index];$('cover').src=track.art;$('cover').alt=track.title+' artwork';$('nowTitle').textContent=track.title;$('nowArtist').textContent='SOMNISHADE · '+kindName(track);$('trackIndex').textContent=String(index+1).padStart(2,'0')+' / '+String(tracks.length).padStart(2,'0');$('error').textContent='';buildWave();paint(0);metadata();syncState('ready');
+ const track=tracks[index];$('cover').src=track.art;$('cover').alt=track.title+' artwork';$('nowTitle').textContent=track.title;$('nowArtist').textContent='SOMNISHADE · '+kindName(track);$('trackIndex').textContent=String(index+1).padStart(2,'0')+' / '+String(tracks.length).padStart(2,'0');$('error').textContent='';buildWave();paint(0);window.SomnishadeArt?.setTrack(track);metadata();syncState('ready');
 }
 function load(){
  if(loaded!==index||audio.error){audio.src=tracks[index].src;audio.load();loaded=index}

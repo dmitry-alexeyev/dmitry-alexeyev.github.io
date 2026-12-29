@@ -1673,8 +1673,10 @@
 </style>
 <noscript><style>.reveal,.readability-item{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
 <style id="somnishade-music-style">
-#somnishade-music-section{padding:24px 0 10px;scroll-margin-top:88px}
-.somnishade-music{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(170px,36%);align-items:center;gap:30px;overflow:hidden;isolation:isolate;min-height:174px;padding:28px clamp(22px,4.2vw,46px);border:1px solid #ffffff1b;border-radius:20px;background:linear-gradient(120deg,#111319,#080a0f 60%,#25181c);transition:border-color .22s,background .22s}
+#somnishade-music-section{padding:28px 0 0;scroll-margin-top:88px}
+#entropy-feature-section{padding:0 0 40px}
+#entropy-feature-section .entropy-feature{border-radius:0 0 20px 20px;border-top:1px solid #ffffff20}
+.somnishade-music{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(170px,36%);align-items:center;gap:30px;overflow:hidden;isolation:isolate;min-height:145px;padding:21px clamp(22px,4.2vw,46px);border:1px solid #ffffff1b;border-bottom:0;border-radius:20px 20px 0 0;background:linear-gradient(120deg,#111319,#080a0f 60%,#25181c);transition:border-color .22s,background .22s}
 .somnishade-music:hover{border-color:#e17b706d;background:linear-gradient(120deg,#15181e,#0c0d12 60%,#332024)}
 .somnishade-music .music-kicker{color:#c49b98;font-size:10px;font-weight:500;letter-spacing:.19em;margin:0 0 6px}
 .somnishade-music h2{font-family:Manrope,Inter,sans-serif;font-size:clamp(28px,4.2vw,56px);letter-spacing:-.055em;line-height:1.05;font-weight:500;color:#f6f5f4;margin:0 0 9px}
@@ -1686,7 +1688,7 @@
 .somnishade-music .music-play{width:35px;height:35px;border:1px solid #ffffff45;border-radius:50%;display:grid;place-items:center;color:#fff;transition:background .22s,color .22s}
 .somnishade-music:hover .music-play{background:#f0ebe7;color:#16191c;border-color:#f0ebe7}
 .somnishade-music .music-play svg{width:16px;height:16px;fill:currentColor}
-@media(max-width:640px){#somnishade-music-section{padding:14px 0 8px}.somnishade-music{grid-template-columns:1fr;gap:15px;min-height:0;padding:22px 19px}.somnishade-music .music-action{flex-direction:row;align-items:center;justify-content:space-between;gap:10px}.somnishade-music .music-wave{max-width:140px;height:32px}.somnishade-music .music-cta{white-space:nowrap;font-size:12px;gap:8px}.somnishade-music .music-play{width:30px;height:30px}}
+@media(max-width:640px){#somnishade-music-section{padding:16px 0 0}#entropy-feature-section{padding:0 0 24px}.somnishade-music{grid-template-columns:1fr;gap:15px;min-height:0;padding:22px 19px}.somnishade-music .music-action{flex-direction:row;align-items:center;justify-content:space-between;gap:10px}.somnishade-music .music-wave{max-width:140px;height:32px}.somnishade-music .music-cta{white-space:nowrap;font-size:12px;gap:8px}.somnishade-music .music-play{width:30px;height:30px}}
 </style>
 </head>
 <body>
@@ -1741,11 +1743,6 @@
       </div>
     </section>
 
-    <section id="entropy-feature-section"><div class="container"><article class="entropy-feature" aria-label="Entropy — Somnishade">
-<a class="entropy-art" href="/entropy/" aria-label="ENTROPY"><div class="entropy-orbit" aria-hidden="true"></div><div class="entropy-live" aria-hidden="true"></div></a>
-<div class="entropy-top"><span>SOMNISHADE — 2026</span></div>
-<div class="entropy-copy"><div class="entropy-word"><svg viewBox="0 0 374 41" xmlns="http://www.w3.org/2000/svg" class="entropyType" role="img" aria-label="Entropy"><path d="M27 1.5H1v38h26M1 20h22M57 39.5v-38l29 38v-38M113 1.5h31m-15.5 0v38M173 39.5v-38h14c17 0 17 20 0 20h-14m12 0 15.5 18M314 12.5c0-6-4-11-13-11h-14v38m0-16h14c9 0 13-5 13-11M341 1.5l16 21 16-21m-16 21v17"/><circle cx="243" cy="20.5" r="19.3"/></svg></div><h3>Не просто слушай. Войди внутрь.</h3><p>Представь, что музыка — это вселенная. Лети сквозь галактики, приблизься к горизонту событий и меняй звучание одним движением.</p><div class="entropy-actions"><a class="entropy-cta" href="/entropy/">Начать путешествие <span aria-hidden="true">↗</span></a><small>Лучше со звуком</small></div><p class="entropy-credit">Авторская творческая работа. Моя музыка и моя визуализация, созданная с помощью Astra.</p></div></article></div></section>
-
     <section id="somnishade-music-section">
       <div class="container">
         <a class="somnishade-music" href="/music/" aria-label="Музыка SOMNISHADE">
@@ -1761,6 +1758,11 @@
         </a>
       </div>
     </section>
+    <section id="entropy-feature-section"><div class="container"><article class="entropy-feature" aria-label="Entropy — Somnishade">
+<a class="entropy-art" href="/entropy/" aria-label="ENTROPY"><div class="entropy-orbit" aria-hidden="true"></div><div class="entropy-live" aria-hidden="true"></div></a>
+<div class="entropy-top"><span>SOMNISHADE — 2026</span></div>
+<div class="entropy-copy"><div class="entropy-word"><svg viewBox="0 0 374 41" xmlns="http://www.w3.org/2000/svg" class="entropyType" role="img" aria-label="Entropy"><path d="M27 1.5H1v38h26M1 20h22M57 39.5v-38l29 38v-38M113 1.5h31m-15.5 0v38M173 39.5v-38h14c17 0 17 20 0 20h-14m12 0 15.5 18M314 12.5c0-6-4-11-13-11h-14v38m0-16h14c9 0 13-5 13-11M341 1.5l16 21 16-21m-16 21v17"/><circle cx="243" cy="20.5" r="19.3"/></svg></div><h3>Не просто слушай. Войди внутрь.</h3><p>Представь, что музыка — это вселенная. Лети сквозь галактики, приблизься к горизонту событий и меняй звучание одним движением.</p><div class="entropy-actions"><a class="entropy-cta" href="/entropy/">Начать путешествие <span aria-hidden="true">↗</span></a><small>Лучше со звуком</small></div><p class="entropy-credit">Авторская творческая работа. Моя музыка и моя визуализация, созданная с помощью Astra.</p></div></article></div></section>
+
     <div class="stats-band">
       <div class="container">
         <div class="stats-shell reveal visible">
