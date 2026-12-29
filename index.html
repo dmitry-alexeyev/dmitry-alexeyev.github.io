@@ -19,10 +19,7 @@
   <meta name="twitter:description" content="AI for sales and growth in industrial, manufacturing, engineering, and Deep Tech companies." />
   <meta name="twitter:image" content="https://dmitry-alexeyev.github.io/images/5398062047947333219.jpg" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050608'/%3E%3Cpath d='M17 45V19h12c12 0 19 4 19 13s-7 13-19 13H17zm9-7h4c7 0 10-2 10-6s-3-6-10-6h-4v12z' fill='%23fff'/%3E%3C/svg%3E" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://i.postimg.cc" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;450;500;600&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="fonts/fonts.css" rel="stylesheet">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -1620,7 +1617,7 @@
         opacity: var(--scroll-settle-opacity, 1);
         transition: translate 110ms linear, scale 110ms linear,
                     filter 110ms linear, opacity 110ms linear;
-        will-change: translate, scale, opacity;
+        will-change: auto;
       }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -1664,6 +1661,17 @@
 .portrait-cover .portrait-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
 @media(max-width:700px){.portrait-cover{min-height:740px}.portrait-cover .portrait-image{width:100%;height:100%;object-position:50% 8%}.portrait-cover:before{background:linear-gradient(0deg,#080b10 0%,rgba(8,11,16,.97) 23%,rgba(8,11,16,.85) 39%,transparent 73%)}.portrait-cover:after{background:radial-gradient(ellipse at 20% 72%,rgba(45,95,159,.39),transparent 48%),radial-gradient(ellipse at 90% 78%,rgba(159,49,68,.27),transparent 42%)}.portrait-cover .portrait-copy{width:calc(100% - 36px);padding:24px 0 36px}.portrait-cover .portrait-heading{font-size:clamp(26px,6.8vw,42px);margin:16px 0}.portrait-cover .portrait-description{font-size:14px;line-height:1.6}.portrait-cover .portrait-actions{margin-top:20px;gap:8px}.portrait-cover .portrait-actions .btn{width:auto;flex:1;padding:0 12px;font-size:12px;min-height:44px}}
 </style>
+<style id="performance-style">
+.video-preview{position:absolute;inset:0;display:grid;place-items:center;isolation:isolate;overflow:hidden;color:#fff;background:#05070a;border-radius:inherit}
+.video-preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.lumarium-video .video-preview img{object-fit:contain}
+.video-preview-play{display:grid;place-items:center;width:62px;height:44px;border-radius:12px;background:#e62117;color:#fff;box-shadow:0 4px 20px #0008;transition:transform .18s;pointer-events:none}
+.video-preview:hover .video-preview-play,.video-preview:focus-visible .video-preview-play{transform:scale(1.07)}
+.video-preview:focus-visible{outline-offset:-4px}
+.entropy-art{background:#030409 url('entropy/preview/assets/sky.jpg') center/cover no-repeat}
+@media (pointer:coarse){.scroll-settle-item{filter:none!important;transition:translate 110ms linear,scale 110ms linear,opacity 110ms linear!important}.stats-grid .stat:before{animation:none!important}}
+</style>
+<noscript><style>.reveal,.readability-item{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
 </head>
 <body>
 <noscript><div><img src="https://mc.yandex.ru/watch/115134721" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
@@ -1690,7 +1698,7 @@
 
   <main id="main-content">
     <section class="portrait-cover" aria-label="Дмитрий Алексеев">
-  <img class="portrait-image" src="images/5420278612394448148.jpg" alt="Дмитрий Алексеев" fetchpriority="high" decoding="async">
+  <img class="portrait-image" width="832" height="1248" src="images/optimized/portrait.webp" alt="Дмитрий Алексеев" fetchpriority="high" decoding="async">
   <div class="portrait-copy">
           <h2 class="portrait-heading"><span class="title-line">Маркетолог. Аналитик. CPO.</span><span class="title-line"><span class="title-accent">AI-интегратор.</span> Project Manager.</span></h2>
           <p class="portrait-description">Специализируюсь на маркетинге, бизнес-аналитике, управлении проектами и цифровыми продуктами в промышленности, производстве и сфере Engineering &amp; Deep Tech. Внедряю искусственный интеллект в продажи и бизнес-процессы.</p>
@@ -1704,7 +1712,7 @@
       <div class="container">
         <div class="hero-center reveal visible">
           <div class="hero-text-abstract" aria-hidden="true"></div>
-          <div class="hero-avatar"><img src="images/5398062047947333219.jpg" alt="Дмитрий Алексеев" fetchpriority="high" decoding="async"></div>
+          <div class="hero-avatar"><img src="images/5398062047947333219.jpg" alt="Дмитрий Алексеев" loading="lazy" decoding="async"></div>
           <div class="eyebrow"><i></i>Сайт-визитка · Алексеев Дмитрий</div>
           <h1 class="hero-title"><span class="title-line">Маркетолог. Аналитик. CPO.</span><span class="title-line"><span class="title-accent">AI-интегратор.</span> Project Manager.</span></h1>
           <p class="lead">Специализируюсь на маркетинге, бизнес-аналитике, управлении проектами и цифровыми продуктами в промышленности, производстве и сфере Engineering &amp; Deep Tech. Внедряю искусственный интеллект в продажи и бизнес-процессы.</p>
@@ -1718,7 +1726,7 @@
     </section>
 
     <section id="entropy-feature-section"><div class="container"><article class="entropy-feature" aria-label="Entropy — Somnishade">
-<a class="entropy-art" href="/entropy/" aria-label="ENTROPY"><div class="entropy-live" aria-hidden="true"></div></a>
+<a class="entropy-art" href="/entropy/" aria-label="ENTROPY"><div class="entropy-orbit" aria-hidden="true"></div><div class="entropy-live" aria-hidden="true"></div></a>
 <div class="entropy-top"><span>SOMNISHADE — 2026</span></div>
 <div class="entropy-copy"><div class="entropy-word"><svg viewBox="0 0 374 41" xmlns="http://www.w3.org/2000/svg" class="entropyType" role="img" aria-label="Entropy"><path d="M27 1.5H1v38h26M1 20h22M57 39.5v-38l29 38v-38M113 1.5h31m-15.5 0v38M173 39.5v-38h14c17 0 17 20 0 20h-14m12 0 15.5 18M314 12.5c0-6-4-11-13-11h-14v38m0-16h14c9 0 13-5 13-11M341 1.5l16 21 16-21m-16 21v17"/><circle cx="243" cy="20.5" r="19.3"/></svg></div><h3>Не просто слушай. Войди внутрь.</h3><p>Представь, что музыка — это вселенная. Лети сквозь галактики, приблизься к горизонту событий и меняй звучание одним движением.</p><div class="entropy-actions"><a class="entropy-cta" href="/entropy/">Начать путешествие <span aria-hidden="true">↗</span></a><small>Лучше со звуком</small></div><p class="entropy-credit">Авторская творческая работа. Моя музыка и моя визуализация, созданная с помощью Astra.</p></div></article></div></section>
     <div class="stats-band">
@@ -1754,7 +1762,7 @@
 
           <article class="case-card reveal active">
             <div class="video-box has-video">
-              <iframe src="https://www.youtube.com/embed/sSLOXUIiY3g" title="Nika AI — обзор системы" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+              <a class="video-preview" href="https://www.youtube.com/watch?v=sSLOXUIiY3g" data-video-id="sSLOXUIiY3g" title="Nika AI — обзор системы" aria-label="Nika AI — обзор системы"><img src="images/optimized/video-sSLOXUIiY3g.webp" width="480" height="360" loading="lazy" decoding="async" alt=""><span class="video-preview-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></span></a>
             </div>
             <div class="case-body">
               <div class="case-title"><h3>Nika AI</h3><span class="case-number">01</span></div>
@@ -1771,7 +1779,7 @@
 
           <article class="case-card reveal delay-1">
             <div class="video-box has-video">
-              <iframe src="https://www.youtube.com/embed/pE4TyQ137_s" title="Lumetrya — обзор ИИ-системы для бизнеса" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+              <a class="video-preview" href="https://www.youtube.com/watch?v=pE4TyQ137_s" data-video-id="pE4TyQ137_s" title="Lumetrya — обзор ИИ-системы для бизнеса" aria-label="Lumetrya — обзор ИИ-системы для бизнеса"><img src="images/optimized/video-pE4TyQ137_s.webp" width="480" height="360" loading="lazy" decoding="async" alt=""><span class="video-preview-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></span></a>
             </div>
             <div class="case-body">
               <div class="case-title"><h3>Lumetrya</h3><span class="case-number">02</span></div>
@@ -1788,7 +1796,7 @@
 
           <article class="case-card reveal">
             <div class="video-box has-video">
-              <iframe src="https://www.youtube.com/embed/LQZqQ5iRNPo" title="Калькулятор для 3D — видео-обзор системы" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+              <a class="video-preview" href="https://www.youtube.com/watch?v=LQZqQ5iRNPo" data-video-id="LQZqQ5iRNPo" title="Калькулятор для 3D — видео-обзор системы" aria-label="Калькулятор для 3D — видео-обзор системы"><img src="images/optimized/video-LQZqQ5iRNPo.webp" width="480" height="360" loading="lazy" decoding="async" alt=""><span class="video-preview-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></span></a>
             </div>
             <div class="case-body">
               <div class="case-title"><h3>Калькулятор для 3D</h3><span class="case-number">03</span></div>
@@ -1806,7 +1814,7 @@
 
           <article class="case-card reveal delay-1">
             <div class="video-box has-video">
-              <iframe src="https://www.youtube.com/embed/qVSqRfI0JZ4" title="AI-система управления аддитивным производством — видео-обзор" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+              <a class="video-preview" href="https://www.youtube.com/watch?v=qVSqRfI0JZ4" data-video-id="qVSqRfI0JZ4" title="AI-система управления аддитивным производством — видео-обзор" aria-label="AI-система управления аддитивным производством — видео-обзор"><img src="images/optimized/video-qVSqRfI0JZ4.webp" width="480" height="360" loading="lazy" decoding="async" alt=""><span class="video-preview-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></span></a>
             </div>
             <div class="case-body">
               <div class="case-title"><h3>AI-система управления аддитивным производством</h3><span class="case-number">04</span></div>
@@ -1824,7 +1832,7 @@
 
           <article class="case-card reveal">
             <div class="video-box has-video">
-              <iframe src="https://www.youtube.com/embed/zbfO08dEZ6U" title="Система автоматического создания чертежей — видео" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+              <a class="video-preview" href="https://www.youtube.com/watch?v=zbfO08dEZ6U" data-video-id="zbfO08dEZ6U" title="Система автоматического создания чертежей — видео" aria-label="Система автоматического создания чертежей — видео"><img src="images/optimized/video-zbfO08dEZ6U.webp" width="480" height="360" loading="lazy" decoding="async" alt=""><span class="video-preview-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></span></a>
             </div>
             <div class="case-body">
               <div class="case-title"><h3>Система автоматического создания чертежей</h3><span class="case-number">05</span></div>
@@ -1841,7 +1849,7 @@
 
           <article class="case-card reveal delay-1">
             <div class="video-box has-video">
-              <iframe src="https://www.youtube.com/embed/p1AJfLK4YEU" title="Teleport3D — обзор AI-продукта" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+              <a class="video-preview" href="https://www.youtube.com/watch?v=p1AJfLK4YEU" data-video-id="p1AJfLK4YEU" title="Teleport3D — обзор AI-продукта" aria-label="Teleport3D — обзор AI-продукта"><img src="images/optimized/video-p1AJfLK4YEU.webp" width="480" height="360" loading="lazy" decoding="async" alt=""><span class="video-preview-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></span></a>
             </div>
             <div class="case-body">
               <div class="case-title"><h3>Teleport3D</h3><span class="case-number">06</span></div>
@@ -1880,7 +1888,7 @@
             </div>
           </div>
           <div class="lumarium-video">
-            <iframe src="https://www.youtube.com/embed/LSovMIervPk" title="Lumarium.art — вертикальное видео" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            <a class="video-preview" href="https://www.youtube.com/watch?v=LSovMIervPk" data-video-id="LSovMIervPk" title="Lumarium.art — вертикальное видео" aria-label="Lumarium.art — вертикальное видео"><img src="images/optimized/video-LSovMIervPk.webp" width="480" height="360" loading="lazy" decoding="async" alt=""><span class="video-preview-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></span></a>
           </div>
         </div>
       </div>
@@ -1921,27 +1929,27 @@
             <button class="website-arrow prev" type="button" aria-label="Предыдущий сайт">‹</button>
             <div class="websites-gallery">
             <article class="website-card active">
-              <a class="website-shot" href="https://rtiplast.kz/" target="_blank" rel="noreferrer"><img src="images/Снимок экрана 2026-09-08 220722.png" alt="rtiplast.kz" loading="lazy"></a>
+              <a class="website-shot" href="https://rtiplast.kz/" target="_blank" rel="noreferrer"><img src="images/optimized/rtiplast.webp" alt="rtiplast.kz" loading="lazy" decoding="async"></a>
               <div class="website-body"><div class="website-top"><h3>rtiplast.kz</h3><a class="website-link" href="https://rtiplast.kz/" target="_blank" rel="noreferrer" aria-label="Открыть rtiplast.kz">↗</a></div><p>Сайт для производственного направления с акцентом на структуру услуг, доверие и понятную подачу B2B-предложения.</p></div>
             </article>
             <article class="website-card">
-              <a class="website-shot" href="https://neopren.kz/" target="_blank" rel="noreferrer"><img src="images/Снимок экрана 2026-09-08 221017.png" alt="neopren.kz" loading="lazy"></a>
+              <a class="website-shot" href="https://neopren.kz/" target="_blank" rel="noreferrer"><img src="images/optimized/neopren.webp" alt="neopren.kz" loading="lazy" decoding="async"></a>
               <div class="website-body"><div class="website-top"><h3>neopren.kz</h3><a class="website-link" href="https://neopren.kz/" target="_blank" rel="noreferrer" aria-label="Открыть neopren.kz">↗</a></div><p>Коммерческий сайт для нишевого продукта: короткий путь к заявке, понятная навигация и визуальная упаковка предложения.</p></div>
             </article>
             <article class="website-card">
-              <a class="website-shot" href="https://3dnika.com/" target="_blank" rel="noreferrer"><img src="images/Снимок экрана 2026-09-08 220418.png" alt="3dnika.com" loading="lazy"></a>
+              <a class="website-shot" href="https://3dnika.com/" target="_blank" rel="noreferrer"><img src="images/optimized/3dnika.webp" alt="3dnika.com" loading="lazy" decoding="async"></a>
               <div class="website-body"><div class="website-top"><h3>3dnika.com</h3><a class="website-link" href="https://3dnika.com/" target="_blank" rel="noreferrer" aria-label="Открыть 3dnika.com">↗</a></div><p>Продуктовая страница AI-агента для 3D-инженеров и конструкторов с фокусом на возможности сервиса и сценарии применения.</p></div>
             </article>
             <article class="website-card">
-              <a class="website-shot" href="https://teleport3d.kz/" target="_blank" rel="noreferrer"><img src="https://i.postimg.cc/vBQqCgHb/Snimok-ekrana-2026-07-02-143516.png" alt="teleport3d.kz" loading="lazy"></a>
+              <a class="website-shot" href="https://teleport3d.kz/" target="_blank" rel="noreferrer"><img src="images/optimized/teleport3d-kz.webp" alt="teleport3d.kz" loading="lazy" decoding="async"></a>
               <div class="website-body"><div class="website-top"><h3>teleport3d.kz</h3><a class="website-link" href="https://teleport3d.kz/" target="_blank" rel="noreferrer" aria-label="Открыть teleport3d.kz">↗</a></div><p>Сайт 3D-направления: услуги, продуктовая логика, подача экспертности и понятный вход для клиентов.</p></div>
             </article>
             <article class="website-card">
-              <a class="website-shot" href="https://teleport3d.com/" target="_blank" rel="noreferrer"><img src="images/Снимок экрана 2026-09-08 220442.png" alt="teleport3d.com" loading="lazy"></a>
+              <a class="website-shot" href="https://teleport3d.com/" target="_blank" rel="noreferrer"><img src="images/optimized/teleport3d-com.webp" alt="teleport3d.com" loading="lazy" decoding="async"></a>
               <div class="website-body"><div class="website-top"><h3>teleport3d.com</h3><a class="website-link" href="https://teleport3d.com/" target="_blank" rel="noreferrer" aria-label="Открыть teleport3d.com">↗</a></div><p>Международная витрина 3D-проекта: лаконичная упаковка продукта, визуальные акценты и быстрый переход к сути предложения.</p></div>
             </article>
             <article class="website-card">
-              <a class="website-shot" href="https://teleportschool.getcourse.ru/3dmodeling" target="_blank" rel="noreferrer"><img src="images/Снимок экрана 2026-09-08 221153.png" alt="teleportschool.getcourse.ru/3dmodeling" loading="lazy"></a>
+              <a class="website-shot" href="https://teleportschool.getcourse.ru/3dmodeling" target="_blank" rel="noreferrer"><img src="images/optimized/school.webp" alt="teleportschool.getcourse.ru/3dmodeling" loading="lazy" decoding="async"></a>
               <div class="website-body"><div class="website-top"><h3>3D Modeling School</h3><a class="website-link" href="https://teleportschool.getcourse.ru/3dmodeling" target="_blank" rel="noreferrer" aria-label="Открыть страницу курса 3D Modeling School">↗</a></div><p>Посадочная страница образовательного продукта по 3D-моделированию: структура курса, оффер и путь пользователя к обучению.</p></div>
             </article>
             </div>
@@ -2178,7 +2186,9 @@
 
     const progress = document.querySelector('.scroll-progress');
     function updateProgress(){const max=document.documentElement.scrollHeight-window.innerHeight;const pct=max>0?(window.scrollY/max)*100:0;progress.style.width=pct+'%';}
-    window.addEventListener('scroll', updateProgress, {passive:true}); updateProgress();
+    let progressPending=false;
+    function queueProgress(){if(!progressPending){progressPending=true;requestAnimationFrame(()=>{progressPending=false;updateProgress();});}}
+    window.addEventListener('scroll', queueProgress, {passive:true}); window.addEventListener('resize',queueProgress,{passive:true}); updateProgress();
 
     const revealItems = document.querySelectorAll('.reveal');
     if(reduceMotion){
@@ -2193,28 +2203,22 @@
     }
 
     const counters = document.querySelectorAll('.count');
-    counters.forEach(counter=>{ if(!reduceMotion) counter.textContent = '0'; });
+    // Values remain readable until their entrance animation starts.
     function animateCounter(el){
       const targetRaw = el.dataset.target || '0';
       const isDecimal = targetRaw.includes('.');
       const target = Number(targetRaw);
       const duration = 1300;
       const start = performance.now();
+      let locale, formatter;
+      function format(value){if(locale!==currentLanguage){locale=currentLanguage;formatter=new Intl.NumberFormat(locale==='ru'?'ru-RU':'en-US',{minimumFractionDigits:isDecimal?1:0,maximumFractionDigits:isDecimal?1:0});}return formatter.format(value);}
       function tick(now){
         const progress = Math.min((now - start) / duration, 1);
         const eased = 1 - Math.pow(1 - progress, 3);
         const current = target * eased;
-        el.textContent = new Intl.NumberFormat(currentLanguage === 'ru' ? 'ru-RU' : 'en-US', {
-          minimumFractionDigits: isDecimal ? 1 : 0,
-          maximumFractionDigits: isDecimal ? 1 : 0
-        }).format(isDecimal ? current : Math.round(current));
-        if(progress < 1) requestAnimationFrame(tick); 
-        else {
-          el.textContent = new Intl.NumberFormat(currentLanguage === 'ru' ? 'ru-RU' : 'en-US', { 
-            minimumFractionDigits: isDecimal ? 1 : 0, 
-            maximumFractionDigits: isDecimal ? 1 : 0 
-          }).format(target);
-        }
+        const value=format(isDecimal ? current : Math.round(current));
+        if(el.textContent!==value) el.textContent=value;
+        if(progress < 1) requestAnimationFrame(tick); else el.textContent=format(target);
       }
       requestAnimationFrame(tick);
     }
@@ -2231,10 +2235,8 @@
       } else counterObserver.observe(counter);
     });
 
-    document.querySelectorAll('.stat').forEach(stat=>{
-      const obs = new IntersectionObserver((entries)=>entries.forEach(e=>{if(e.isIntersecting){stat.classList.add('visible');obs.disconnect();}}),{threshold:.25});
-      obs.observe(stat);
-    });
+    const statObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');statObserver.unobserve(e.target);}}),{threshold:.25});
+    document.querySelectorAll('.stat').forEach(stat=>statObserver.observe(stat));
 
     const heroTitle = document.querySelector('.hero-title');
     const titleAccent = document.querySelector('.title-accent');
@@ -2278,17 +2280,7 @@
         card.classList.add('active');
       });
 
-      card.addEventListener('pointermove', event=>{
-        if(window.matchMedia('(max-width: 900px)').matches) return;
-        const rect = card.getBoundingClientRect();
-        const px = (event.clientX - rect.left) / rect.width - .5;
-        const py = (event.clientY - rect.top) / rect.height - .5;
-        card.style.transform = `translateY(-8px) scale(1.01) rotateX(${-py * 4}deg) rotateY(${px * 5}deg)`;
-      });
 
-      card.addEventListener('pointerleave',()=>{
-        card.style.transform = '';
-      });
     });
 
     const caseCards = document.querySelectorAll('.case-card');
@@ -2307,7 +2299,7 @@
     const websiteCards = document.querySelectorAll('.website-card');
     const websitePrev = document.querySelector('.website-arrow.prev');
     const websiteNext = document.querySelector('.website-arrow.next');
-    let websiteAutoTimer;
+    let websiteAutoTimer, galleryVisible=false, galleryHovered=false, galleryFocused=false;
 
     function setActiveWebsite(index){
       websiteCards.forEach((item, i)=>item.classList.toggle('active', i === index));
@@ -2334,8 +2326,8 @@
     }
 
     function startWebsiteAuto(){
-      if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       clearInterval(websiteAutoTimer);
+      if(!galleryVisible || galleryHovered || galleryFocused || document.hidden || reduceMotion) return;
       websiteAutoTimer = setInterval(()=>scrollWebsite(1), 3600);
     }
 
@@ -2345,12 +2337,14 @@
     if(websitePrev) websitePrev.addEventListener('click',()=>{scrollWebsite(-1);startWebsiteAuto();});
     if(websiteNext) websiteNext.addEventListener('click',()=>{scrollWebsite(1);startWebsiteAuto();});
     if(websitesGallery){
-      websitesGallery.addEventListener('mouseenter',()=>clearInterval(websiteAutoTimer));
-      websitesGallery.addEventListener('mouseleave',startWebsiteAuto);
-      websitesGallery.addEventListener('focusin',()=>clearInterval(websiteAutoTimer));
-      websitesGallery.addEventListener('focusout',startWebsiteAuto);
-      websitesGallery.addEventListener('scroll',()=>setActiveWebsite(currentWebsiteIndex()), {passive:true});
-      startWebsiteAuto();
+      websitesGallery.addEventListener('mouseenter',()=>{galleryHovered=true;startWebsiteAuto();});
+      websitesGallery.addEventListener('mouseleave',()=>{galleryHovered=false;startWebsiteAuto();});
+      websitesGallery.addEventListener('focusin',()=>{galleryFocused=true;startWebsiteAuto();});
+      websitesGallery.addEventListener('focusout',()=>{queueMicrotask(()=>{galleryFocused=websitesGallery.contains(document.activeElement);startWebsiteAuto();});});
+      let galleryScrollPending=false;
+      websitesGallery.addEventListener('scroll',()=>{if(!galleryScrollPending){galleryScrollPending=true;requestAnimationFrame(()=>{galleryScrollPending=false;setActiveWebsite(currentWebsiteIndex());});}}, {passive:true});
+      new IntersectionObserver(([entry])=>{galleryVisible=entry.isIntersecting;startWebsiteAuto();},{threshold:.15}).observe(websitesGallery);
+      document.addEventListener('visibilitychange',startWebsiteAuto);
     }
 
     const navAnchors = document.querySelectorAll('.nav-links a[href^="#"]');
@@ -2364,11 +2358,7 @@
     },{threshold:.35});
     sections.forEach(section=>navObserver.observe(section));
 
-    const light = document.querySelector('.cursor-light');
-    let x = window.innerWidth/2, y = window.innerHeight/2;
-    window.addEventListener('pointermove', e=>{x=e.clientX;y=e.clientY;});
-    function moveLight(){light.style.transform = `translate(${x-210}px, ${y-210}px)`;requestAnimationFrame(moveLight)}
-    moveLight();
+
   
 
     /* Readability + motion enhancement layer */
@@ -2447,6 +2437,10 @@
         '.hero-microcopy', '.about-lead-card', '.about-detail-card'
       ].join(','))];
       elements.forEach(el => el.classList.add('scroll-settle-item'));
+      const nearby = new Set();
+      const observer = new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting)nearby.add(entry.target);else nearby.delete(entry.target);}schedule();},{rootMargin:'400px 0px'});
+      elements.forEach(el=>observer.observe(el));
+      const last = new WeakMap();
       const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
       const smooth = x => x * x * (3 - 2 * x);
       let pending = false;
@@ -2455,14 +2449,16 @@
         const vh = window.innerHeight;
         // Effects start in the outer viewport region and fully settle in its center.
         const zone = clamp(vh * .37, 170, 350);
-        for (const el of elements) {
-          const r = el.getBoundingClientRect();
+        if (document.hidden) return;
+        const measured = [...nearby].map(el=>[el,el.getBoundingClientRect()]);
+        for (const [el,r] of measured) {
           // Entering from bottom: rise into position. Leaving at top: move upwards.
           // The same coordinates naturally reverse on upward scrolling.
           let t = 0;
           if (r.top > vh - zone) t = smooth(clamp((r.top - (vh - zone)) / zone, 0, 1));
           else if (r.bottom < zone) t = -smooth(clamp((zone - r.bottom) / zone, 0, 1));
           const intensity = Math.abs(t);
+          const key=t.toFixed(3); if(last.get(el)===key) continue; last.set(el,key);
           el.style.setProperty('--scroll-settle-offset', `${(t * 106).toFixed(2)}px`);
           el.style.setProperty('--scroll-settle-scale', (1 - intensity * .085).toFixed(4));
           el.style.setProperty('--scroll-settle-blur', `${(intensity * 3.2).toFixed(2)}px`);
@@ -2479,9 +2475,30 @@
     })();
   </script>
 <script>
-(()=>{const host=document.querySelector('.entropy-live');if(!host||matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver'in window))return;let frame=null,active=false;
-window.addEventListener('message',e=>{if(e.origin===location.origin&&frame&&e.source===frame.contentWindow&&e.data==='entropy-preview-ready'){host.classList.add('ready');frame.contentWindow.postMessage({entropyPreviewActive:active},location.origin)}});
-new IntersectionObserver(entries=>{active=entries[0].isIntersecting;if(active&&!frame){frame=document.createElement('iframe');frame.title='Entropy live 3D preview';frame.tabIndex=-1;frame.setAttribute('aria-hidden','true');frame.src='/entropy/?preview=1';host.append(frame)}if(frame)frame.contentWindow?.postMessage({entropyPreviewActive:active},location.origin)},{rootMargin:'600px'}).observe(host);
+(()=>{
+  const host=document.querySelector('.entropy-live');
+  if(!host||matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+  // A small static fallback on mobile / data saver / weak devices. The full scene is still one click away.
+  if(matchMedia('(pointer: coarse)').matches || navigator.connection?.saveData || ['slow-2g','2g'].includes(navigator.connection?.effectiveType) || (navigator.deviceMemory && navigator.deviceMemory<4))return;
+  try{const gl=document.createElement('canvas').getContext('webgl2');if(!gl)return;gl.getExtension('WEBGL_lose_context')?.loseContext();}catch{return;}
+  let frame=null,visible=false,failed=false,startTimer=0,releaseTimer=0,readyTimer=0;
+  const active=()=>visible&&!document.hidden;
+  function send(){frame?.contentWindow?.postMessage({entropyPreviewActive:active()},location.origin);}
+  function release(){clearTimeout(readyTimer);if(frame){host.classList.remove('ready');frame.remove();frame=null;}}
+  function sync(){clearTimeout(startTimer);clearTimeout(releaseTimer);send();if(active()&&!failed&&!frame){
+    startTimer=setTimeout(()=>{if(!active()||frame||failed)return;frame=document.createElement('iframe');frame.title='Entropy live 3D preview';frame.tabIndex=-1;frame.setAttribute('aria-hidden','true');frame.src='/entropy/?preview=1';host.append(frame);readyTimer=setTimeout(()=>{failed=true;release();},30000);},650);
+  }else if(!active()&&frame){releaseTimer=setTimeout(()=>{if(!active()) release();},20000);}}
+  window.addEventListener('message',e=>{if(e.origin===location.origin&&frame&&e.source===frame.contentWindow&&e.data==='entropy-preview-ready'){clearTimeout(readyTimer);host.classList.add('ready');send();}});
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();},{threshold:.15}).observe(host);
+  document.addEventListener('visibilitychange',sync);
 })();
+</script><script>
+document.querySelectorAll('.video-preview').forEach(link=>link.addEventListener('click',event=>{
+ if(event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+ event.preventDefault();
+ const id=link.dataset.videoId;if(!/^[A-Za-z0-9_-]{11}$/.test(id)){location.href=link.href;return;}
+ const frame=document.createElement('iframe');frame.src='https://www.youtube.com/embed/'+id+'?autoplay=1';frame.title=link.title;const sourceTitle=originalElementAttributes.get(link)?.title||link.title;originalElementAttributes.set(frame,{title:sourceTitle});frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';frame.allowFullscreen=true;
+ link.replaceWith(frame);frame.focus();
+}));
 </script></body>
 </html>
