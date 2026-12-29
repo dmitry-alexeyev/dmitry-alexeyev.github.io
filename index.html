@@ -1668,7 +1668,7 @@
 .video-preview-play{display:grid;place-items:center;width:62px;height:44px;border-radius:12px;background:#e62117;color:#fff;box-shadow:0 4px 20px #0008;transition:transform .18s;pointer-events:none}
 .video-preview:hover .video-preview-play,.video-preview:focus-visible .video-preview-play{transform:scale(1.07)}
 .video-preview:focus-visible{outline-offset:-4px}
-.entropy-art{background:#030409 url('entropy/preview/assets/sky.jpg') center/cover no-repeat}
+.entropy-art{background:radial-gradient(ellipse at 74% 42%,#161822 0%,#080b12 40%,#030409 80%)}
 @media (pointer:coarse){.scroll-settle-item{filter:none!important;transition:translate 110ms linear,scale 110ms linear,opacity 110ms linear!important}.stats-grid .stat:before{animation:none!important}}
 </style>
 <noscript><style>.reveal,.readability-item{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
@@ -1689,6 +1689,21 @@
 .somnishade-music:hover .music-play{background:#f0ebe7;color:#16191c;border-color:#f0ebe7}
 .somnishade-music .music-play svg{width:16px;height:16px;fill:currentColor}
 @media(max-width:640px){#somnishade-music-section{padding:16px 0 0}#entropy-feature-section{padding:0 0 24px}.somnishade-music{grid-template-columns:1fr;gap:15px;min-height:0;padding:22px 19px}.somnishade-music .music-action{flex-direction:row;align-items:center;justify-content:space-between;gap:10px}.somnishade-music .music-wave{max-width:140px;height:32px}.somnishade-music .music-cta{white-space:nowrap;font-size:12px;gap:8px}.somnishade-music .music-play{width:30px;height:30px}}
+</style>
+<style id="somnishade-luminous-pair">
+#entropy-feature-section .entropy-project-frame{position:absolute;inset:0 0 0 auto;display:block;width:72%;height:100%;object-fit:cover;object-position:50% 38%;max-width:none;pointer-events:none}
+#entropy-feature-section .entropy-art:after{background:linear-gradient(90deg,#030409 0%,#030409f4 25%,#030409cc 37%,#03040930 58%,transparent 79%),linear-gradient(0deg,#030409e0 0%,#03040958 22%,transparent 48%),linear-gradient(180deg,#03040960 0%,transparent 28%)}
+#somnishade-music-section .somnishade-music{background:linear-gradient(115deg,#171b24 0%,#171b23 42%,#2d2129 100%);border-color:#ffffff26}
+#somnishade-music-section .somnishade-music:before{content:"";position:absolute;inset:-100% -24%;pointer-events:none;z-index:-1;background:radial-gradient(ellipse 38% 42% at 23% 50%,#6a89ae50 0%,#3b659b25 44%,transparent 100%),radial-gradient(ellipse 40% 46% at 78% 51%,#c47b8660 0%,#9c475036 43%,transparent 95%),radial-gradient(ellipse 30% 30% at 48% 57%,#d4d5e226 0%,transparent 92%);transform:translate3d(-6%,0,0) rotate(-5deg);animation:somnishadeLightDrift 13s ease-in-out infinite;animation-play-state:paused;opacity:.88}
+#somnishade-music-section .somnishade-music.gradient-visible:before{animation-play-state:running}
+#somnishade-music-section .somnishade-music:hover{background:linear-gradient(115deg,#1b1f29,#1d2028 42%,#392732);border-color:#ecc1bc55}
+#somnishade-music-section .somnishade-music:hover:before{opacity:1}
+#somnishade-music-section .music-kicker{color:#e0b3ae}
+#somnishade-music-section .music-description{color:#d0d4dc}
+#somnishade-music-section .music-wave{opacity:.98;filter:drop-shadow(0 0 5px #f1a29530)}
+@keyframes somnishadeLightDrift{0%,100%{transform:translate3d(-8%,-1%,0) rotate(-7deg);opacity:.72}50%{transform:translate3d(10%,5%,0) rotate(8deg);opacity:1}}
+@media(max-width:800px){#entropy-feature-section .entropy-project-frame{width:100%;height:72%;object-position:50% 34%}#entropy-feature-section .entropy-art:after{background:linear-gradient(0deg,#030409 0%,#030409f8 25%,#030409cc 43%,#03040912 69%,transparent 90%),linear-gradient(180deg,#03040974 0%,transparent 18%)}}
+@media(prefers-reduced-motion:reduce){#somnishade-music-section .somnishade-music:before{animation:none!important;opacity:.87;transform:none}}
 </style>
 </head>
 <body>
@@ -1759,7 +1774,7 @@
       </div>
     </section>
     <section id="entropy-feature-section"><div class="container"><article class="entropy-feature" aria-label="Entropy — Somnishade">
-<a class="entropy-art" href="/entropy/" aria-label="ENTROPY"><div class="entropy-orbit" aria-hidden="true"></div><div class="entropy-live" aria-hidden="true"></div></a>
+<a class="entropy-art" href="/entropy/" aria-label="ENTROPY"><img class="entropy-project-frame" src="entropy/project-cover.webp" width="1080" height="1920" alt="" loading="lazy" decoding="async"></a>
 <div class="entropy-top"><span>SOMNISHADE — 2026</span></div>
 <div class="entropy-copy"><div class="entropy-word"><svg viewBox="0 0 374 41" xmlns="http://www.w3.org/2000/svg" class="entropyType" role="img" aria-label="Entropy"><path d="M27 1.5H1v38h26M1 20h22M57 39.5v-38l29 38v-38M113 1.5h31m-15.5 0v38M173 39.5v-38h14c17 0 17 20 0 20h-14m12 0 15.5 18M314 12.5c0-6-4-11-13-11h-14v38m0-16h14c9 0 13-5 13-11M341 1.5l16 21 16-21m-16 21v17"/><circle cx="243" cy="20.5" r="19.3"/></svg></div><h3>Не просто слушай. Войди внутрь.</h3><p>Представь, что музыка — это вселенная. Лети сквозь галактики, приблизься к горизонту событий и меняй звучание одним движением.</p><div class="entropy-actions"><a class="entropy-cta" href="/entropy/">Начать путешествие <span aria-hidden="true">↗</span></a><small>Лучше со звуком</small></div><p class="entropy-credit">Авторская творческая работа. Моя музыка и моя визуализация, созданная с помощью Astra.</p></div></article></div></section>
 
@@ -2510,24 +2525,6 @@
     })();
   </script>
 <script>
-(()=>{
-  const host=document.querySelector('.entropy-live');
-  if(!host||matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
-  // A small static fallback on mobile / data saver / weak devices. The full scene is still one click away.
-  if(matchMedia('(pointer: coarse)').matches || navigator.connection?.saveData || ['slow-2g','2g'].includes(navigator.connection?.effectiveType) || (navigator.deviceMemory && navigator.deviceMemory<4))return;
-  try{const gl=document.createElement('canvas').getContext('webgl2');if(!gl)return;gl.getExtension('WEBGL_lose_context')?.loseContext();}catch{return;}
-  let frame=null,visible=false,failed=false,startTimer=0,releaseTimer=0,readyTimer=0;
-  const active=()=>visible&&!document.hidden;
-  function send(){frame?.contentWindow?.postMessage({entropyPreviewActive:active()},location.origin);}
-  function release(){clearTimeout(readyTimer);if(frame){host.classList.remove('ready');frame.remove();frame=null;}}
-  function sync(){clearTimeout(startTimer);clearTimeout(releaseTimer);send();if(active()&&!failed&&!frame){
-    startTimer=setTimeout(()=>{if(!active()||frame||failed)return;frame=document.createElement('iframe');frame.title='Entropy live 3D preview';frame.tabIndex=-1;frame.setAttribute('aria-hidden','true');frame.src='/entropy/?preview=1';host.append(frame);readyTimer=setTimeout(()=>{failed=true;release();},30000);},650);
-  }else if(!active()&&frame){releaseTimer=setTimeout(()=>{if(!active()) release();},20000);}}
-  window.addEventListener('message',e=>{if(e.origin===location.origin&&frame&&e.source===frame.contentWindow&&e.data==='entropy-preview-ready'){clearTimeout(readyTimer);host.classList.add('ready');send();}});
-  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();},{threshold:.15}).observe(host);
-  document.addEventListener('visibilitychange',sync);
-})();
-</script><script>
 document.querySelectorAll('.video-preview').forEach(link=>link.addEventListener('click',event=>{
  if(event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
  event.preventDefault();
@@ -2535,5 +2532,12 @@ document.querySelectorAll('.video-preview').forEach(link=>link.addEventListener(
  const frame=document.createElement('iframe');frame.src='https://www.youtube.com/embed/'+id+'?autoplay=1';frame.title=link.title;const sourceTitle=originalElementAttributes.get(link)?.title||link.title;originalElementAttributes.set(frame,{title:sourceTitle});frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';frame.allowFullscreen=true;
  link.replaceWith(frame);frame.focus();
 }));
+</script><script>
+(()=>{const card=document.querySelector('#somnishade-music-section .somnishade-music');
+if(!card||!('IntersectionObserver' in window))return;
+let visible=false;const sync=()=>card.classList.toggle('gradient-visible',visible&&!document.hidden);
+new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()},{threshold:.04}).observe(card);
+document.addEventListener('visibilitychange',sync);
+})();
 </script></body>
 </html>
