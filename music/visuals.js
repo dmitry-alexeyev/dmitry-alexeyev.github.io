@@ -57,7 +57,7 @@ const ctx=canvas.getContext('2d',{alpha:false});if(!ctx)return;
 const frame=canvas.parentElement,thumbs=new Map();let track=null,ix=0,visible=false,raf=0,last=0,time=0,energy=.2,side=640;const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 function resize(){const n=Math.round(Math.min(720,Math.max(460,frame.clientWidth*(Math.min(2,devicePixelRatio||1)))));if(n===side&&canvas.width===n)return;canvas.width=canvas.height=side=n;render()}
 function render(){if(!track)return;draw(ctx,side,ix,time,energy);frame.classList.add('animated-art-ready')}
-function active(){return visible&&!document.hidden&&!reduce.matches}
+function active(){return !!track&&visible&&!document.hidden&&!reduce.matches}
 function loop(now){raf=0;if(!active())return;if(now-last>=((navigator.hardwareConcurrency||8)<=4?41:31)){const dt=last?Math.min(.07,(now-last)/1000):.033;last=now;const playing=!audio.paused&&!audio.ended,ratio=audio.duration?clamp(audio.currentTime/audio.duration):0,idx=ratio*(track.wave.length-1),lo=Math.floor(idx),target=playing?(track.wave[lo]||.1)*(1-idx+lo)+(track.wave[Math.min(track.wave.length-1,lo+1)]||.1)*(idx-lo):.13;energy+=(target-energy)*Math.min(1,dt*4);time+=dt*(playing?1.05+energy*.72:.52);render()}raf=requestAnimationFrame(loop)}
 function sync(){if(active()){if(!raf){last=0;raf=requestAnimationFrame(loop)}}else if(raf){cancelAnimationFrame(raf);raf=0}}
 if('ResizeObserver'in window)new ResizeObserver(resize).observe(frame);else addEventListener('resize',resize,{passive:true});
