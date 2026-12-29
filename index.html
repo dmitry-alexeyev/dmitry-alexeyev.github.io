@@ -1691,20 +1691,10 @@
 .somnishade-music .music-play svg{width:16px;height:16px;fill:currentColor}
 @media(max-width:640px){#somnishade-music-section{padding:16px 0 0}#entropy-feature-section{padding:0 0 24px}.somnishade-music{grid-template-columns:1fr;gap:15px;min-height:0;padding:22px 19px}.somnishade-music .music-action{flex-direction:row;align-items:center;justify-content:space-between;gap:10px}.somnishade-music .music-wave{max-width:140px;height:32px}.somnishade-music .music-cta{white-space:nowrap;font-size:12px;gap:8px}.somnishade-music .music-play{width:30px;height:30px}}
 </style>
-<style id="somnishade-luminous-pair">
+<style id="entropy-project-preview-style">
 #entropy-feature-section .entropy-project-frame,#entropy-feature-section .entropy-project-video{position:absolute;inset:0 0 0 auto;display:block;width:72%;height:100%;object-fit:cover;object-position:50% 38%;max-width:none;pointer-events:none}
 #entropy-feature-section .entropy-art:after{background:linear-gradient(90deg,#030409 0%,#030409f4 25%,#030409cc 37%,#03040930 58%,transparent 79%),linear-gradient(0deg,#030409e0 0%,#03040958 22%,transparent 48%),linear-gradient(180deg,#03040960 0%,transparent 28%)}
-#somnishade-music-section .somnishade-music{background:linear-gradient(115deg,#171b24 0%,#171b23 42%,#2d2129 100%);border-color:#ffffff26}
-#somnishade-music-section .somnishade-music:before{content:"";position:absolute;inset:-100% -24%;pointer-events:none;z-index:-1;background:radial-gradient(ellipse 38% 42% at 23% 50%,#6a89ae50 0%,#3b659b25 44%,transparent 100%),radial-gradient(ellipse 40% 46% at 78% 51%,#c47b8660 0%,#9c475036 43%,transparent 95%),radial-gradient(ellipse 30% 30% at 48% 57%,#d4d5e226 0%,transparent 92%);transform:translate3d(-6%,0,0) rotate(-5deg);animation:somnishadeLightDrift 13s ease-in-out infinite;animation-play-state:paused;opacity:.88}
-#somnishade-music-section .somnishade-music.gradient-visible:before{animation-play-state:running}
-#somnishade-music-section .somnishade-music:hover{background:linear-gradient(115deg,#1b1f29,#1d2028 42%,#392732);border-color:#ecc1bc55}
-#somnishade-music-section .somnishade-music:hover:before{opacity:1}
-#somnishade-music-section .music-kicker{color:#e0b3ae}
-#somnishade-music-section .music-description{color:#d0d4dc}
-#somnishade-music-section .music-wave{opacity:.98;filter:drop-shadow(0 0 5px #f1a29530)}
-@keyframes somnishadeLightDrift{0%,100%{transform:translate3d(-8%,-1%,0) rotate(-7deg);opacity:.72}50%{transform:translate3d(10%,5%,0) rotate(8deg);opacity:1}}
 @media(max-width:800px){#entropy-feature-section .entropy-project-frame,#entropy-feature-section .entropy-project-video{width:100%;height:72%;object-position:50% 34%}#entropy-feature-section .entropy-art:after{background:linear-gradient(0deg,#030409 0%,#030409f8 25%,#030409cc 43%,#03040912 69%,transparent 90%),linear-gradient(180deg,#03040974 0%,transparent 18%)}}
-@media(prefers-reduced-motion:reduce){#somnishade-music-section .somnishade-music:before{animation:none!important;opacity:.87;transform:none}}
 </style>
 </head>
 <body>
@@ -2533,13 +2523,6 @@ document.querySelectorAll('.video-preview').forEach(link=>link.addEventListener(
  const frame=document.createElement('iframe');frame.src='https://www.youtube.com/embed/'+id+'?autoplay=1';frame.title=link.title;const sourceTitle=originalElementAttributes.get(link)?.title||link.title;originalElementAttributes.set(frame,{title:sourceTitle});frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';frame.allowFullscreen=true;
  link.replaceWith(frame);frame.focus();
 }));
-</script><script>
-(()=>{const card=document.querySelector('#somnishade-music-section .somnishade-music');
-if(!card||!('IntersectionObserver' in window))return;
-let visible=false;const sync=()=>card.classList.toggle('gradient-visible',visible&&!document.hidden);
-new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()},{threshold:.04}).observe(card);
-document.addEventListener('visibilitychange',sync);
-})();
 </script><script>
 (()=>{const video=document.querySelector('.entropy-project-video'),art=video?.parentElement;
 if(!video||!art||!('IntersectionObserver' in window))return;
