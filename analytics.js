@@ -26,7 +26,7 @@
   const videoNames={sSLOXUIiY3g:"nika_ai",pE4TyQ137_s:"lumetrya",LQZqQ5iRNPo:"calculator_3d",qVSqRfI0JZ4:"additive_management",zbfO08dEZ6U:"drawings",p1AJfLK4YEU:"teleport3d",LSovMIervPk:"lumarium"};
   const caseNames=["nika_ai","lumetrya","calculator_3d","additive_management","drawings","teleport3d"];
   const sections={"somnishade-music-section":"music","entropy-feature-section":"entropy","audit-service-section":"audit",cases:"cases",stack:"skills",websites:"websites","ai-content":"ai_content",about:"about",contact:"contact"};
-  const websiteHosts=["rtiplast.kz","neopren.kz","3dnika.com","teleport3d.kz","teleport3d.com","teleportschool.getcourse.ru","lumarium.art"];
+  const websiteHosts=["rtiplast.kz","neopren.kz","neoprene.kz","3dstudio.kz","3dnika.com","teleport3d.kz","teleport3d.com","teleportschool.getcourse.ru","lumarium.art"];
   document.addEventListener("click", e => {
     const el=e.target;
     if(!el || typeof el.closest!=="function") return;
@@ -49,7 +49,7 @@
       return;
     }
     const host=u.hostname.replace(/^www\./,"");
-    if(websiteHosts.includes(host)) event("external_project",host.replace(/\./g,"_"),true);
+    if(websiteHosts.includes(host)) event("external_project",host==="neoprene.kz"&&u.pathname.startsWith("/inzhenernyy-tsentr")?"neoprene_kz_engineering":host.replace(/\./g,"_"),true);
     else if(["instagram.com","tiktok.com","youtube.com","threads.com","github.com"].includes(host) && !video) event("external_link",host.replace(/\./g,"_"),true);
   },{capture:true,passive:true});
   if(page==="home") {
