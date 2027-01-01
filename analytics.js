@@ -25,7 +25,7 @@
   }
   const videoNames={sSLOXUIiY3g:"nika_ai",pE4TyQ137_s:"lumetrya",LQZqQ5iRNPo:"calculator_3d",qVSqRfI0JZ4:"additive_management",zbfO08dEZ6U:"drawings",p1AJfLK4YEU:"teleport3d",LSovMIervPk:"lumarium"};
   const caseNames=["nika_ai","lumetrya","calculator_3d","additive_management","drawings","teleport3d"];
-  const sections={"somnishade-music-section":"music","entropy-feature-section":"entropy",cases:"cases",stack:"skills",websites:"websites","ai-content":"ai_content",about:"about",contact:"contact"};
+  const sections={"somnishade-music-section":"music","entropy-feature-section":"entropy","audit-service-section":"audit",cases:"cases",stack:"skills",websites:"websites","ai-content":"ai_content",about:"about",contact:"contact"};
   const websiteHosts=["rtiplast.kz","neopren.kz","3dnika.com","teleport3d.kz","teleport3d.com","teleportschool.getcourse.ru","lumarium.art"];
   document.addEventListener("click", e => {
     const el=e.target;
@@ -43,6 +43,7 @@
     if(u.origin===location.origin){
       if(/^\/music(?:\/|$)/.test(u.pathname) && page!=="music") event("project_open","music",true);
       else if(/^\/entropy(?:\/|$)/.test(u.pathname) && page!=="entropy") event("project_open","entropy",true);
+      else if(/^\/audit(?:\/|$)/.test(u.pathname)) event("project_open","audit",true);
       else if(u.pathname==="/" && page!=="home") event("navigation","portfolio",true);
       else if(u.hash && sections[u.hash.slice(1)]) event("navigation",sections[u.hash.slice(1)],true);
       return;

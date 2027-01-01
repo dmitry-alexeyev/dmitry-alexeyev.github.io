@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#06080b">
+<meta name="robots" content="noindex,follow">
+<title>Аудит B2B-сайта — Дмитрий Алексеев</title>
+<meta name="description" content="Независимый аудит B2B-сайта: позиционирование, путь клиента, доверие, конверсия и приоритетный план улучшений. 4 900 ₽.">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050608'/%3E%3Cpath d='M17 45V19h12c12 0 19 4 19 13s-7 13-19 13H17zm9-7h4c7 0 10-2 10-6s-3-6-10-6h-4v12z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+ :root{color-scheme:dark;--bg:#06080b;--panel:#0d121a;--text:#edf0f6;--muted:#a3aebc;--dim:#788494;--line:#ffffff22;--accent:#e79aa5;--rose:#b83a4b;--max:1120px}
+ *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);background:radial-gradient(ellipse at 67% 0%,#18284088,transparent 40%),radial-gradient(ellipse at 100% 30%,#2b151c6e,transparent 28%),var(--bg);line-height:1.6;font-size:15px}
+ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.6;cursor:default}
+ :focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+ .wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
+ .nav{position:relative;border-bottom:1px solid var(--line);background:#06080bbd}
+ .nav-inner{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+ .brand{font-size:15px;font-weight:500;display:flex;align-items:center;gap:9px}.brand:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--rose);box-shadow:0 0 0 5px #b83a4b22}
+ .nav-actions{display:flex;align-items:center;gap:17px;font-size:13px;color:var(--muted)}.back:hover{color:#fff}
+ .switch{display:flex;gap:3px;padding:3px;border:1px solid var(--line);border-radius:18px}.switch button{border:0;background:none;color:var(--muted);padding:4px 9px;border-radius:13px;font-size:11px}.switch button[aria-pressed="true"]{background:#ffffff16;color:#fff}
+ .hero{display:grid;grid-template-columns:1.22fr .8fr;align-items:center;gap:52px;padding:78px 0 60px}.eyebrow,.kicker{margin:0 0 18px;font-size:11px;text-transform:uppercase;letter-spacing:.16em;color:var(--accent);font-weight:600}.eyebrow{display:inline-flex;align-items:center;gap:9px}.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--rose)}
+ h1,h2,h3,p{margin-top:0}h1,h2,h3{font-family:Manrope,Inter,system-ui,sans-serif;color:#f4f6fb;letter-spacing:-.045em;line-height:1.12;font-weight:500}
+ h1{font-size:clamp(41px,6vw,73px);max-width:720px;margin-bottom:19px}h1 span{color:#b8c4d7}h2{font-size:clamp(29px,4vw,43px);margin-bottom:14px}h3{font-size:20px;letter-spacing:-.025em;margin-bottom:9px}
+ .lead{font-size:clamp(16px,2vw,19px);line-height:1.65;color:var(--muted);max-width:640px;margin:0 0 27px}.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted)}
+ .buttons{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:12px;padding:13px 20px;min-height:48px;font-weight:600;font-size:14px;border:1px solid transparent;transition:background .2s,border-color .2s;line-height:1.3}.btn-primary{color:#15151c;background:#f0f2f8;border-color:#fff}.btn-primary:hover{background:#d7ddea}.btn-secondary{color:var(--text);border-color:var(--line);background:#ffffff05}.btn-secondary:hover{border-color:#ffffff66;background:#ffffff0a}.arrow{font-size:19px;line-height:1}
+ .hero-note{margin:15px 0 0;font-size:12px;color:var(--muted)}
+ .report{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:24px;background:linear-gradient(150deg,#141c29,#090d13 55%,#1d1319);padding:28px;box-shadow:0 25px 80px #0005;min-width:0}
+ .report-top{display:flex;justify-content:space-between;gap:12px;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--line);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#b8c4d5}
+ .report-id{color:#8a96a7;white-space:nowrap}.report-price{font:500 clamp(37px,5vw,55px)/1.25 Manrope,Inter,sans-serif;letter-spacing:-.06em;margin:20px 0 4px;color:#f5f6fa}
+ .report-sub{font-size:13px;color:var(--muted);margin:0 0 21px}.report-list{display:grid;gap:9px}.report-row{display:grid;grid-template-columns:32px 1fr auto;align-items:center;gap:12px;padding:11px 0;border-top:1px solid #ffffff14;font-size:13px}.report-row .num{color:#8390a0;font-size:12px;font-variant-numeric:tabular-nums}.report-row strong{font-weight:500}.priority{font-size:10px;padding:4px 7px;border:1px solid #ffffff20;border-radius:6px;color:#bbc5d3;white-space:nowrap}.priority.hot{color:#edbac1;border-color:#c16d7850;background:#a34b5920}
+ .report-caption{font-size:11px;color:var(--dim);margin:14px 0 0}.section{padding:42px 0;border-top:1px solid #ffffff13}.section-head{display:flex;align-items:end;justify-content:space-between;gap:22px;margin-bottom:22px}.section-head p{max-width:470px;color:var(--muted);margin:0}
+ .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.card{min-width:0;background:#ffffff03;border:1px solid var(--line);border-radius:17px;padding:21px 22px}.card .num{display:block;color:var(--accent);font-size:12px;letter-spacing:.10em;margin-bottom:13px}.card p{color:var(--muted);font-size:14px;margin:0;line-height:1.65}
+ .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.step{padding:4px 19px 4px 16px;border-left:1px solid #b83a4b88}.step p{color:var(--muted);font-size:14px;margin:0}.step .num{font-size:11px;color:var(--accent)}
+ .order{scroll-margin-top:24px;display:grid;grid-template-columns:.75fr 1.25fr;gap:36px;align-items:start}.order-aside{padding:8px 0}.order-aside h2{font-size:clamp(34px,4vw,48px)}.order-aside .price{display:block;font-size:32px;letter-spacing:-.04em;margin:17px 0 4px}.order-aside p{color:var(--muted)}.form-card{border:1px solid var(--line);background:linear-gradient(135deg,#101620,#0b0e14);border-radius:20px;padding:26px;min-width:0}
+ .field{display:block;margin-bottom:17px}.field>span{display:block;margin-bottom:7px;font-size:13px;color:#e2e8f1;font-weight:500}.field small{color:var(--muted);font-weight:400}.field :is(input,select,textarea){display:block;width:100%;border:1px solid #ffffff24;border-radius:10px;background:#06090f;color:#f4f6fb;padding:13px 12px;font-size:16px;min-height:48px;outline:none}.field :is(input,select,textarea):focus{border-color:var(--accent);outline:1px solid var(--accent);outline-offset:0}.field textarea{resize:vertical;min-height:100px}.field input::placeholder,.field textarea::placeholder{color:#788494}
+ .field-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.hint{font-size:12px;color:var(--muted);margin:0 0 14px;line-height:1.65}.form-card .btn-primary{width:100%}.draft{margin-top:18px;border-top:1px solid var(--line);padding-top:18px}.draft[hidden]{display:none}.draft textarea{width:100%;resize:vertical;border:1px solid var(--line);border-radius:10px;background:#06090f;color:var(--text);padding:13px;min-height:167px;font:13px/1.5 Inter,sans-serif}.draft .buttons{margin-top:12px}.draft .btn{width:auto;flex:1;white-space:normal}.feedback{margin:10px 0 0;font-size:13px;color:#e8c1c7;min-height:20px}.privacy{border-top:1px solid var(--line);padding-top:16px;margin-top:19px;font-size:12px;color:var(--muted)}
+ .faq{display:grid;grid-template-columns:1fr 1fr;gap:12px}.faq details{border:1px solid var(--line);border-radius:13px;background:#ffffff04;padding:15px 17px}.faq summary{cursor:pointer;font-size:14px;color:#e9eef5;font-weight:600}.faq details p{color:var(--muted);font-size:13px;margin:11px 0 0}
+ footer{border-top:1px solid var(--line);margin-top:22px;padding:25px 0 32px}.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;color:var(--muted);font-size:12px}.foot a:hover{color:#fff}
+ @media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding:56px 0 45px}.report{padding:21px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.order{grid-template-columns:1fr;gap:18px}}
+ @media(max-width:620px){.wrap{width:calc(100% - 30px)}.nav-inner{min-height:62px}.brand{font-size:13px}.back{display:none}.hero{grid-template-columns:1fr;padding:38px 0 32px;gap:24px}.lead{margin-bottom:22px}.report{padding:19px}.section{padding:32px 0}.section-head{display:block}.section-head p{margin-top:6px}.grid,.steps,.faq,.field-grid{grid-template-columns:1fr;gap:10px}.card{padding:17px 18px}.form-card{padding:18px}.buttons>.btn{flex:1}.draft .buttons{display:grid;grid-template-columns:1fr}.report-row{gap:9px}.step{padding:4px 8px 8px 15px}.nav-actions{gap:10px}}
+ @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap nav-inner"><a class="brand" href="/" data-en="Dmitry Alexeyev">Дмитрий Алексеев</a><div class="nav-actions"><a class="back" href="/" data-en="← Portfolio">← Портфолио</a><div class="switch" role="group" aria-label="Language"><button type="button" data-language="ru" aria-pressed="true">RU</button><button type="button" data-language="en" aria-pressed="false">EN</button></div></div></div></header>
+<main class="wrap">
+<section class="hero">
+ <div>
+ <p class="eyebrow" data-en="Independent assessment · B2B">Независимая оценка · B2B</p>
+ <h1><span data-en="Website audit.">Аудит сайта.</span><br><span style="color:#f4f6fb" data-en="A plan, not a score.">План, а не оценка.</span></h1>
+ <p class="lead" data-en="I examine your B2B website from a prospective customer's perspective: what builds trust, what makes it hard to request a quote, and what should be improved first.">Разбираю B2B-сайт глазами потенциального клиента: что вызывает доверие, что мешает оставить заявку и какие изменения стоит сделать в первую очередь.</p>
+ <div class="buttons"><a class="btn btn-primary" href="#request"><span data-en="Request an audit">Оставить заявку</span><span class="arrow" aria-hidden="true">↗</span></a><a class="btn btn-secondary" href="#scope" data-en="What's included">Что входит</a></div>
+ <p class="hero-note" data-en="Fixed price · PDF report · no calls required · payment after confirmation">Фиксированная цена · PDF-отчёт · без созвонов · оплата после подтверждения</p>
+ </div>
+ <aside class="report" aria-label="Формат отчёта">
+  <div class="report-top"><span data-en="Website audit / deliverable">Аудит сайта / результат</span><span class="report-id">B2B · 01</span></div>
+  <div class="report-price">4 900 ₽</div>
+  <p class="report-sub" data-en="One website · PDF · within 48 hours after confirmation and payment">Один сайт · PDF · до 48 часов после согласования и оплаты</p>
+  <div class="report-list">
+   <div class="report-row"><span class="num">01</span><strong data-en="Key findings">Ключевые проблемы</strong><span class="priority hot" data-en="Priority">Приоритет</span></div>
+   <div class="report-row"><span class="num">02</span><strong data-en="Customer journey">Путь клиента</strong><span class="priority" data-en="Analysis">Анализ</span></div>
+   <div class="report-row"><span class="num">03</span><strong data-en="Action plan">План улучшений</strong><span class="priority" data-en="Next steps">Действия</span></div>
+  </div>
+  <p class="report-caption" data-en="Illustration of report structure, not a real client case.">Иллюстрация структуры отчёта, не данные реального клиента.</p>
+ </aside>
+</section>
+<section class="section" id="scope">
+ <div class="section-head"><div><p class="kicker" data-en="Scope / 01">Состав / 01</p><h2 data-en="What I examine">Что я проверяю</h2></div><p data-en="A focused analysis of public pages and customer touchpoints. More useful than a generic automated checklist.">Предметный анализ публичных страниц и точек контакта с клиентом, а не шаблонная автоматическая проверка.</p></div>
+ <div class="grid">
+  <article class="card"><span class="num">01 / POSITIONING</span><h3 data-en="Positioning">Позиционирование</h3><p data-en="How clearly the offer, audience, advantages and value are communicated.">Насколько понятно, что предлагает компания, кому, чем отличается и почему стоит обратиться.</p></article>
+  <article class="card"><span class="num">02 / CONVERSION</span><h3 data-en="Customer journey">Путь клиента и конверсия</h3><p data-en="Navigation, calls to action, quote requests and obstacles along the path to an inquiry.">Навигация, призывы к действию, формы и возможные барьеры на пути к заявке.</p></article>
+  <article class="card"><span class="num">03 / TRUST</span><h3 data-en="Trust">Доверие</h3><p data-en="Case studies, evidence of expertise, contact information and reassurance for B2B buyers.">Кейсы, подтверждение компетенций, контакты и аргументы, важные B2B-покупателю.</p></article>
+  <article class="card"><span class="num">04 / UX</span><h3 data-en="Usability">Удобство</h3><p data-en="Mobile experience, structure, readability and clarity of the interface.">Мобильная версия, структура страниц, читаемость и понятность интерфейса.</p></article>
+  <article class="card"><span class="num">05 / TECH</span><h3 data-en="Technical basics">Техническая основа</h3><p data-en="Observable loading issues, basic SEO and accessibility signals. Not a security audit.">Видимые проблемы загрузки, базовые SEO и доступность. Без проверки безопасности и закрытых систем.</p></article>
+  <article class="card"><span class="num">06 / ROADMAP</span><h3 data-en="Action plan">План улучшений</h3><p data-en="A prioritized list of changes, with the rationale and proposed next steps.">Список изменений по приоритету, объяснение причин и конкретные следующие шаги.</p></article>
+ </div>
+</section>
+<section class="section">
+ <div class="section-head"><div><p class="kicker" data-en="Process / 02">Процесс / 02</p><h2 data-en="Three simple steps">Три простых шага</h2></div><p data-en="All communication is written. No meeting is necessary.">Всё в переписке, встреча не требуется.</p></div>
+ <div class="steps">
+  <article class="step"><span class="num">01</span><h3 data-en="Brief">Заявка</h3><p data-en="Send a website link, the business context and your goal.">Отправьте ссылку на сайт, описание бизнеса и цель.</p></article>
+  <article class="step"><span class="num">02</span><h3 data-en="Confirmation">Согласование</h3><p data-en="I confirm the scope and timeline in writing. Do not pay before confirmation.">Подтверждаю объём и срок в переписке. Оплата только после подтверждения.</p></article>
+  <article class="step"><span class="num">03</span><h3 data-en="PDF report">PDF-отчёт</h3><p data-en="Receive an independent assessment and a prioritized improvement plan.">Получаете независимый разбор и план улучшений по приоритетам.</p></article>
+ </div>
+</section>
+<section class="section order" id="request">
+ <div class="order-aside"><p class="kicker" data-en="Request / 03">Заявка / 03</p><h2 data-en="Tell me about your website">Расскажите о вашем сайте</h2><p data-en="Fill out a short brief. This is a preliminary inquiry, not a paid order; I will confirm availability and scope separately.">Заполните короткий бриф. Это предварительная заявка, не оплаченный заказ; возможность и объём работы подтверждаю отдельно.</p><strong class="price">4 900 ₽</strong><p class="small" data-en="Fixed price for one website in the stated scope.">Фиксированная стоимость одного сайта в указанном объёме.</p></div>
+ <div class="form-card">
+ <form id="auditForm" action="mailto:forisabelrich@gmail.com" method="post" enctype="text/plain">
+  <label class="field"><span data-en="Website URL *">Адрес сайта *</span><input name="website" required type="url" placeholder="https://example.com" maxlength="250" autocomplete="url"></label>
+  <label class="field"><span data-en="Company and industry *">Компания и сфера деятельности *</span><input name="company" required type="text" maxlength="160" autocomplete="organization" placeholder="Например, промышленное оборудование" data-placeholder-en="E.g. industrial equipment"></label>
+  <label class="field"><span data-en="Primary objective *">Главная цель *</span><select name="goal" required><option value="" disabled selected data-en="Choose an objective">Выберите цель</option><option value="leads" data-en="More inquiries">Больше заявок</option><option value="positioning" data-en="Improve positioning">Улучшить позиционирование</option><option value="redesign" data-en="Prepare for a redesign">Подготовиться к редизайну</option><option value="general" data-en="Independent assessment">Независимая оценка</option></select></label>
+  <label class="field"><span data-en="Who is your customer, and what's the main challenge? *">Кто ваш клиент и в чём главная проблема? *</span><textarea name="context" required maxlength="600" placeholder="Коротко: кто покупает, что сейчас не устраивает" data-placeholder-en="Briefly: who buys, what isn't working"></textarea></label>
+  <label class="field"><span data-en="Email for the reply *">Почта для ответа *</span><input name="email" required type="email" maxlength="180" autocomplete="email" placeholder="name@example.com"></label>
+  <p class="hint" data-en="Do not include passwords, account credentials, customer data or other confidential information. The form will prepare an email draft on your device; you choose whether to send it.">Не указывайте пароли, доступы, данные клиентов и другую конфиденциальную информацию. Форма подготовит черновик письма на вашем устройстве; вы сами решаете, отправлять ли его.</p>
+  <button class="btn btn-primary" type="submit"><span data-en="Prepare inquiry">Сформировать заявку</span> <span class="arrow" aria-hidden="true">↗</span></button>
+  <p id="feedback" class="feedback" aria-live="polite"></p>
+ </form>
+ <div class="draft" id="draft" hidden>
+  <h3 data-en="Your inquiry is ready">Ваш черновик готов</h3><p class="hint" data-en="Nothing has been sent yet. Open the prepared email, check it and send it, or copy the text and send it manually.">Письмо ещё не отправлено. Откройте готовый черновик, проверьте и отправьте его либо скопируйте текст и отправьте вручную.</p>
+  <textarea id="draftText" readonly rows="7" aria-label="Текст заявки"></textarea>
+  <div class="buttons"><a id="emailLink" class="btn btn-primary" href="mailto:forisabelrich@gmail.com" data-en="Open email draft">Открыть письмо</a><button id="copy" type="button" class="btn btn-secondary" data-en="Copy text">Скопировать текст</button></div>
+  <p id="copyStatus" class="feedback" aria-live="polite"></p>
+ </div>
+ <noscript><p class="hint">Для автоматического формирования письма включите JavaScript. Или напишите на <a href="mailto:forisabelrich@gmail.com">forisabelrich@gmail.com</a>.</p></noscript>
+ <p class="privacy" data-en="This draft form does not store submissions on the website or take payments. Your details reach the contact email only when you send the message.">Черновая форма не сохраняет заявки на сайте и не принимает платежи. Информация поступает на контактную почту только после отправки письма вами.</p>
+ </div>
+</section>
+<section class="section">
+ <div class="section-head"><div><p class="kicker">FAQ</p><h2 data-en="Good to know">Важно знать</h2></div></div>
+ <div class="faq">
+ <details><summary data-en="Do I need to share access credentials?">Нужны ли доступы к сайту?</summary><p data-en="No. The initial audit uses public pages. Without analytics data, findings about conversion are hypotheses, not measured losses.">Нет. Первичный аудит проводится по открытым страницам. Без данных аналитики выводы о конверсии являются гипотезами, а не измеренными потерями.</p></details>
+ <details><summary data-en="Does the audit include implementation?">Входит ли доработка сайта в цену?</summary><p data-en="No. The price covers analysis and a PDF report. Implementation is not included.">Нет. В стоимость входят анализ и PDF-отчёт. Внедрение изменений не входит.</p></details>
+ <details><summary data-en="When do I pay?">Когда нужно оплатить?</summary><p data-en="Only after written confirmation of the scope and availability. The website does not take payments.">Только после письменного подтверждения объёма и возможности выполнения. На сайте оплата не принимается.</p></details>
+ <details><summary data-en="Will you need a call?">Нужен ли созвон?</summary><p data-en="No. If anything needs clarification, we can discuss it by email.">Нет. Если понадобится уточнение, достаточно переписки.</p></details>
+ </div>
+</section>
+</main>
+<footer><div class="wrap foot"><span data-en="Dmitry Alexeyev · Marketing, analytics, digital products">Дмитрий Алексеев · маркетинг, аналитика, цифровые продукты</span><a href="/" data-en="← Back to portfolio">← Вернуться в портфолио</a></div></footer>
+<script>
+(() => {
+ "use strict";
+ const form=document.getElementById("auditForm"),draft=document.getElementById("draft"),draftText=document.getElementById("draftText"),emailLink=document.getElementById("emailLink"),feedback=document.getElementById("feedback"),copy=document.getElementById("copy"),copyStatus=document.getElementById("copyStatus");
+ const originals=new Map([...document.querySelectorAll("[data-en]")].map(el=>[el,el.textContent]));
+ const placeholders=new Map([...document.querySelectorAll("[data-placeholder-en]")].map(el=>[el,el.placeholder]));
+ const recipient="forisabelrich@gmail.com";
+ let lang="ru", lastData=null;
+ const labels={ru:{subject:"Заявка: аудит B2B-сайта",price:"Стоимость: 4 900 ₽ (предварительная заявка, без оплаты)",website:"Сайт",company:"Компания / сфера",goal:"Цель",context:"Клиент и проблема",email:"Почта для ответа",end:"Прошу подтвердить возможность выполнения и сроки.",invalid:"Укажите адрес сайта с http:// или https://.",ready:"Черновик сформирован, но ещё не отправлен.",copied:"Текст скопирован.",manual:"Выделите текст и скопируйте вручную.",goals:{leads:"Больше заявок",positioning:"Улучшить позиционирование",redesign:"Подготовиться к редизайну",general:"Независимая оценка"}},en:{subject:"Inquiry: B2B website audit",price:"Price: RUB 4,900 (preliminary inquiry, no payment)",website:"Website",company:"Company / industry",goal:"Objective",context:"Customer and challenge",email:"Reply email",end:"Please confirm availability, scope and timing.",invalid:"Enter a website address starting with http:// or https://.",ready:"The draft is ready but has not been sent.",copied:"Text copied.",manual:"Select and copy the text manually.",goals:{leads:"More inquiries",positioning:"Improve positioning",redesign:"Prepare for a redesign",general:"Independent assessment"}}};
+ function renderDraft(){
+   if(!lastData)return;
+   const l=labels[lang],d=lastData;
+   const body=[l.price,"",l.website+": "+d.website,l.company+": "+d.company,l.goal+": "+(l.goals[d.goal]||d.goal),l.context+": "+d.context,l.email+": "+d.email,"",l.end].join("\r\n");
+   draftText.value=body;
+   emailLink.href="mailto:"+recipient+"?subject="+encodeURIComponent(l.subject)+"&body="+encodeURIComponent(body);
+   draft.hidden=false;
+ }
+ function setLang(value){
+   lang=value==="en"?"en":"ru";document.documentElement.lang=lang;
+   document.title=lang==="en"?"B2B Website Audit — Dmitry Alexeyev":"Аудит B2B-сайта — Дмитрий Алексеев";
+   for(const [el,original] of originals)el.textContent=lang==="en"?el.dataset.en:original;
+   for(const [el,original] of placeholders)el.placeholder=lang==="en"?el.dataset.placeholderEn:original;
+   document.querySelectorAll("[data-language]").forEach(btn=>btn.setAttribute("aria-pressed",String(btn.dataset.language===lang)));
+   feedback.textContent=lastData?labels[lang].ready:"";
+   copyStatus.textContent="";
+   form.elements.website.setCustomValidity("");
+   renderDraft();
+ }
+ form.addEventListener("submit",event=>{
+   event.preventDefault();
+   form.elements.website.setCustomValidity("");
+   const val=form.elements.website.value.trim();
+   let u;try{u=new URL(val)}catch(_){}
+   if(!u||!["http:","https:"].includes(u.protocol)||u.username||u.password){form.elements.website.setCustomValidity(labels[lang].invalid);form.elements.website.reportValidity();return}
+   if(!form.reportValidity())return;
+   const data=new FormData(form);
+   lastData=Object.fromEntries([...data.entries()].map(([k,v])=>[k,String(v).trim()]));
+   renderDraft();
+   feedback.textContent=labels[lang].ready;
+   copyStatus.textContent="";
+   draft.scrollIntoView({block:"nearest",behavior:"auto"});
+ });
+ form.addEventListener("input",event=>{
+   if(event.target===form.elements.website)form.elements.website.setCustomValidity("");
+   if(lastData){lastData=null;draft.hidden=true;draftText.value="";emailLink.href="mailto:"+recipient;feedback.textContent="";copyStatus.textContent=""}
+ });
+ copy.addEventListener("click",async()=>{
+   try{if(!navigator.clipboard)throw Error();await navigator.clipboard.writeText(draftText.value);copyStatus.textContent=labels[lang].copied;}
+   catch(_){draftText.focus();draftText.select();copyStatus.textContent=labels[lang].manual}
+ });
+ document.querySelectorAll("[data-language]").forEach(btn=>btn.addEventListener("click",()=>setLang(btn.dataset.language)));
+ setLang(new URLSearchParams(location.search).get("lang"));
+})();
+</script>
+</body>
+</html>
